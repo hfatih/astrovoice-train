@@ -213,3 +213,21 @@ def test_prepare_splits_and_audit_disjoint(tmp_path: Path) -> None:
     assert json.loads(w_map.read_text(encoding="utf-8")) == {spk: i for i, spk in enumerate(sorted(full_speakers))}
     assert w_map.read_text(encoding="utf-8") == s_map.read_text(encoding="utf-8")
 
+
+def test_load_audio_16k_mono(tmp_path: Path) -> None:
+    from eval_tts_quality import _load_audio_16k_mono
+
+    wav_p = tmp_path / "sample_22k.wav"
+    _write_dummy_wav(wav_p, 22050, sec=1.0)
+    out = _load_audio_16k_mono(wav_p)
+    try:
+        import numpy as np
+        import soundfile  # noqa: F401
+
+        assert isinstance(out, np.ndarray)
+        assert out.ndim == 1 and out.dtype == np.float32
+        assert 15000 <= len(out) <= 17000
+    except ImportError:
+        assert isinstance(out, str)
+
+

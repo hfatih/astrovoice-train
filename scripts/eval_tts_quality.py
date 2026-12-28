@@ -82,6 +82,29 @@ def _inspect_audio_wav(wav_path: Path) -> tuple[float, float, bool]:
             return 0.0, 0.0, False
 
 
+def _load_audio_16k_mono(wav_path: Path):
+    """Load WAV as 16 kHz mono float32 ndarray (avoids faster-whisper PyAV metadata_errors incompatibility)."""
+    try:
+        import numpy as np
+        import soundfile as sf
+    except ImportError:
+        return str(wav_path)
+
+    y, sr = sf.read(str(wav_path), dtype="float32")
+    y = np.asarray(y, dtype=np.float32)
+    if y.ndim > 1:
+        y = y.mean(axis=0 if y.shape[0] < y.shape[1] else 1)
+    if int(sr) != 16000 and len(y) > 0:
+        try:
+            import librosa
+
+            y = librosa.resample(y, orig_sr=int(sr), target_sr=16000)
+        except ImportError:
+            n_out = max(1, int(round(len(y) * 16000.0 / float(sr))))
+            y = np.interp(np.linspace(0.0, len(y) - 1, n_out, dtype=np.float64), np.arange(len(y), dtype=np.float64), y)
+    return np.ascontiguousarray(y, dtype=np.float32)
+
+
 def load_transcriber(model_name: str = "large-v3-turbo", device: str = "auto"):
     try:
         from faster_whisper import WhisperModel
@@ -91,7 +114,8 @@ def load_transcriber(model_name: str = "large-v3-turbo", device: str = "auto"):
         wm = WhisperModel(model_name, device=dev, compute_type=compute)
 
         def _tx(wav_path: Path) -> str:
-            segments, _ = wm.transcribe(str(wav_path), language="tr", beam_size=3)
+            audio = _load_audio_16k_mono(wav_path)
+            segments, _ = wm.transcribe(audio, language="tr", beam_size=3)
             return " ".join(seg.text.strip() for seg in segments).strip()
 
         return _tx
@@ -104,7 +128,8 @@ def load_transcriber(model_name: str = "large-v3-turbo", device: str = "auto"):
         wm = whisper.load_model(model_name)
 
         def _tx_oai(wav_path: Path) -> str:
-            res = wm.transcribe(str(wav_path), language="tr")
+            audio = _load_audio_16k_mono(wav_path)
+            res = wm.transcribe(audio, language="tr")
             return str(res.get("text", "")).strip()
 
         return _tx_oai
