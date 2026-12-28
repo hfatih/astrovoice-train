@@ -1,0 +1,1252 @@
+[
+  {
+    "id": "news_001",
+    "raw_text": "James Webb ve Hubble uzay teleskopları, yeni görüntülerinde yıldız doğum yerlerini, gökadaları ve yerçekimi merceğini gözlemledi.",
+    "spoken_text": "Ceyms Veb ve Habıl uzay teleskopları, yeni görüntülerinde yıldız doğum yerlerini, gökadaları ve yerçekimi merceğini gözlemledi."
+  },
+  {
+    "id": "news_002",
+    "raw_text": "NASA'nın Artemis IV Ay görevi, SpaceX'in Starship aracının iniş aracı olarak kullanılması durumunda oldukça karmaşık bir sürece sahne olacak.",
+    "spoken_text": "Nasa'nın Artemis IV Ay görevi, Speys İks'in Starşip aracının iniş aracı olarak kullanılması durumunda oldukça karmaşık bir sürece sahne olacak."
+  },
+  {
+    "id": "news_003",
+    "raw_text": "Nötrino çeşnilerinin rolü, yıldızların süpernova olarak patlaması veya doğrudan kara delik oluşturması arasındaki kritik ayrımı aydınlatıyor.",
+    "spoken_text": "Nötrino çeşnilerinin rolü, yıldızların süpernova olarak patlaması veya doğrudan kara delik oluşturması arasındaki kritik ayrımı aydınlatıyor."
+  },
+  {
+    "id": "news_004",
+    "raw_text": "James Webb Uzay Teleskobu, Samanyolu'nun uydu galaksisinde yer alan N159 bölgesindeki fırtınalı yıldız oluşum alanını ayrıntılı biçimde ortaya koydu.",
+    "spoken_text": "Ceyms Veb Uzay Teleskobu, Samanyolu'nun uydu galaksisinde yer alan N159 bölgesindeki fırtınalı yıldız oluşum alanını ayrıntılı biçimde ortaya koydu."
+  },
+  {
+    "id": "news_005",
+    "raw_text": "Kütleçekimsel dalga gözlemleri, evrendeki en devasa yıldızların bir süpernova patlaması yaşamadan doğrudan kara delik veya nötron yıldızına dönüşebileceğini gösteriyor.",
+    "spoken_text": "Kütleçekimsel dalga gözlemleri, evrendeki en devasa yıldızların bir süpernova patlaması yaşamadan doğrudan kara delik veya nötron yıldızına dönüşebileceğini gösteriyor."
+  },
+  {
+    "id": "news_006",
+    "raw_text": "Venüs'ün ekim ayı sonundaki ayrılışının ardından Satürn, kasım ayında güney göklerinde akşamın tek çıplak gözle görülebilen gezegeni olarak 0,5 kadir parlaklığıyla parıldıyor.",
+    "spoken_text": "Venüs'ün ekim ayı sonundaki ayrılışının ardından Satürn, kasım ayında güney göklerinde akşamın tek çıplak gözle görülebilen gezegeni olarak sıfır virgül beş kadir parlaklığıyla parıldıyor."
+  },
+  {
+    "id": "news_007",
+    "raw_text": "NASA'nın Hubble Uzay Teleskobu ile incelenen 37 yakın cüce galakside, yıldızların ürettiği tahmin edilen oksijen miktarının büyük kısmının galaksi içinde bulunmadığı belirlendi.",
+    "spoken_text": "Nasa'nın Habıl Uzay Teleskobu ile incelenen otuz yedi yakın cüce galakside, yıldızların ürettiği tahmin edilen oksijen miktarının büyük kısmının galaksi içinde bulunmadığı belirlendi."
+  },
+  {
+    "id": "news_008",
+    "raw_text": "Ay, parlak gezegenler Jüpiter ve Mars ile etkileyici yakınlaşmalar sergileyecek.",
+    "spoken_text": "Ay, parlak gezegenler Jüpiter ve Mars ile etkileyici yakınlaşmalar sergileyecek."
+  },
+  {
+    "id": "news_009",
+    "raw_text": "Akşam Satürn ve dış gezegenler öne çıkarken, sabaha karşı Mars ve Jüpiter sahneyi devralıyor.",
+    "spoken_text": "Akşam Satürn ve dış gezegenler öne çıkarken, sabaha karşı Mars ve Jüpiter sahneyi devralıyor."
+  },
+  {
+    "id": "news_010",
+    "raw_text": "NASA'nın Hubble ve James Webb Uzay Teleskopları, hayalet gibi bir kedi başı nebulasını gözlemledi.",
+    "spoken_text": "Nasa'nın Habıl ve Ceyms Veb Uzay Teleskopları, hayalet gibi bir kedi başı nebulasını gözlemledi."
+  },
+  {
+    "id": "news_011",
+    "raw_text": "Derlemede Didymos asteroit sistemi, Jüpiter'in kızılötesi portresi ve Tycho süpernovası yer alıyor.",
+    "spoken_text": "Derlemede Didymos asteroit sistemi, Jüpiter'in kızılötesi portresi ve Tycho süpernovası yer alıyor."
+  },
+  {
+    "id": "news_012",
+    "raw_text": "Yengeç takımyıldızında bulunan Ay, aynı gün içinde hem Mars hem de Jüpiter ile yakın geçiş yapacak.",
+    "spoken_text": "Yengeç takımyıldızında bulunan Ay, aynı gün içinde hem Mars hem de Jüpiter ile yakın geçiş yapacak."
+  },
+  {
+    "id": "news_013",
+    "raw_text": "Görev; kozmik enflasyon, galaksi evrimi ve yıldızlararası buzların sırlarını aydınlatmayı amaçlıyor.",
+    "spoken_text": "Görev; kozmik enflasyon, galaksi evrimi ve yıldızlararası buzların sırlarını aydınlatmayı amaçlıyor."
+  },
+  {
+    "id": "news_014",
+    "raw_text": "1-2 Kasım gecesi küçülen ay; Jüpiter, Mars ve parlak yıldız Regulus ile gökyüzünde bir araya geliyor.",
+    "spoken_text": "bir iki Kasım gecesi küçülen ay; Jüpiter, Mars ve parlak yıldız Regulus ile gökyüzünde bir araya geliyor."
+  },
+  {
+    "id": "news_015",
+    "raw_text": "Ay'ın Mars ve Jüpiter ile yakın konumlanması, gezegen örtülmelerini gözlemlemek için harika bir fırsat sunuyor.",
+    "spoken_text": "Ay'ın Mars ve Jüpiter ile yakın konumlanması, gezegen örtülmelerini gözlemlemek için harika bir fırsat sunuyor."
+  },
+  {
+    "id": "news_016",
+    "raw_text": "Mars'ın uydusu Phobos'u yakından inceleyecek olan MMX görevi, uydunun kökenini ve Mars sistemini aydınlatacaktır.",
+    "spoken_text": "Mars'ın uydusu Phobos'u yakından inceleyecek olan me me iks görevi, uydunun kökenini ve Mars sistemini aydınlatacaktır."
+  },
+  {
+    "id": "news_017",
+    "raw_text": "NASA ve ESA'nın Hubble Uzay Teleskobu, Messier 30 küresel yıldız kümesinin göz alıcı yeni bir görüntüsünü yayımladı.",
+    "spoken_text": "Nasa ve Esa'nın Habıl Uzay Teleskobu, Messier otuz küresel yıldız kümesinin göz alıcı yeni bir görüntüsünü yayımladı."
+  },
+  {
+    "id": "news_018",
+    "raw_text": "Kasım ayı boyunca Mars, Jüpiter, Venüs ve Merkür'ün de dahil olduğu beş parlak gezegen gökyüzünde gözlemlenebilecek.",
+    "spoken_text": "Kasım ayı boyunca Mars, Jüpiter, Venüs ve Merkür'ün de dahil olduğu beş parlak gezegen gökyüzünde gözlemlenebilecek."
+  },
+  {
+    "id": "news_019",
+    "raw_text": "NASA tarafından fonlanan iki ticari iletişim uydusu, SpaceX'in Bandwagon-5 göreviyle alçak Dünya yörüngesine ulaştı.",
+    "spoken_text": "Nasa tarafından fonlanan iki ticari iletişim uydusu, Speys İks'in Bandwagon beş göreviyle alçak Dünya yörüngesine ulaştı."
+  },
+  {
+    "id": "news_020",
+    "raw_text": "Starship'in yörünge dönüşü ve yeniden kullanılabilirliği, NASA'nın 2028 Ay hedefi için belirleyici bir role sahiptir.",
+    "spoken_text": "Starşip'in yörünge dönüşü ve yeniden kullanılabilirliği, Nasa'nın iki bin yirmi sekiz Ay hedefi için belirleyici bir role sahiptir."
+  },
+  {
+    "id": "news_021",
+    "raw_text": "Dengesiz bir dev yıldıza eşlik eden gizli bir kara delik veya nötron yıldızının bu parlamalara yol açtığı keşfedildi.",
+    "spoken_text": "Dengesiz bir dev yıldıza eşlik eden gizli bir kara delik veya nötron yıldızının bu parlamalara yol açtığı keşfedildi."
+  },
+  {
+    "id": "news_022",
+    "raw_text": "NASA ve SpaceX, insanları 2028 yılına kadar Ay'a taşımayı hedefleyen Starship roketinin 15'inci test uçuşunu başlattı.",
+    "spoken_text": "Nasa ve Speys İks, insanları iki bin yirmi sekiz yılına kadar Ay'a taşımayı hedefleyen Starşip roketinin on beş'inci test uçuşunu başlattı."
+  },
+  {
+    "id": "news_023",
+    "raw_text": "Ay, Mars, Jüpiter ve Regulus'un aynı bölgede buluşması gökyüzü meraklıları için harika bir gözlem fırsatı sunmaktadır.",
+    "spoken_text": "Ay, Mars, Jüpiter ve Regulus'un aynı bölgede buluşması gökyüzü meraklıları için harika bir gözlem fırsatı sunmaktadır."
+  },
+  {
+    "id": "news_024",
+    "raw_text": "Yıldızlararası kuyruklu yıldız 3I/ATLAS, başka bir gezegen sisteminin kimyasal izlerini teleskoplarımıza kadar taşıdı.",
+    "spoken_text": "Yıldızlararası kuyruklu yıldız üç i Atlas, başka bir gezegen sisteminin kimyasal izlerini teleskoplarımıza kadar taşıdı."
+  },
+  {
+    "id": "news_025",
+    "raw_text": "NASA, yayımladığı Ekim ayı Artemis güncellemesiyle SLS roketinin entegrasyonu, Ay yüzey giysisi ve 2028 planlarını duyurdu.",
+    "spoken_text": "Nasa, yayımladığı Ekim ayı Artemis güncellemesiyle es le se roketinin entegrasyonu, Ay yüzey giysisi ve iki bin yirmi sekiz planlarını duyurdu."
+  },
+  {
+    "id": "news_026",
+    "raw_text": "James Webb Uzay Teleskobu, Güneş Sistemi dışından gelen üçüncü cisim olan yıldızlararası kuyruklu yıldız 3I/ATLAS'ı inceledi.",
+    "spoken_text": "Ceyms Veb Uzay Teleskobu, Güneş Sistemi dışından gelen üçüncü cisim olan yıldızlararası kuyruklu yıldız üç i Atlas'ı inceledi."
+  },
+  {
+    "id": "news_027",
+    "raw_text": "Jüpiter ve Galilei uydularının dinamik hareketleri, amatör teleskoplarla gezegen mekaniğini doğrudan gözlemleme olanağı tanır.",
+    "spoken_text": "Jüpiter ve Galilei uydularının dinamik hareketleri, amatör teleskoplarla gezegen mekaniğini doğrudan gözlemleme olanağı tanır."
+  },
+  {
+    "id": "news_028",
+    "raw_text": "NASA, gelecek yıl Dünya yörüngesinde gerçekleştirilmesi planlanan Artemis 3 Ay iniş aracı test uçuşuna dair planları paylaştı.",
+    "spoken_text": "Nasa, gelecek yıl Dünya yörüngesinde gerçekleştirilmesi planlanan Artemis üç Ay iniş aracı test uçuşuna dair planları paylaştı."
+  },
+  {
+    "id": "news_029",
+    "raw_text": "Gündüz Ay gözlemi, Ay'ın yörünge hareketlerini ve Güneş ışığını yansıtma dinamiklerini anlamak için erişilebilir bir fırsattır.",
+    "spoken_text": "Gündüz Ay gözlemi, Ay'ın yörünge hareketlerini ve Güneş ışığını yansıtma dinamiklerini anlamak için erişilebilir bir fırsattır."
+  },
+  {
+    "id": "news_030",
+    "raw_text": "17 Jüpiter kütlesine sahip bu dev gaz gezegeni, yıldızından 440 AU uzaklıktaki konumuyla gezegen oluşum teorilerini zorlamaktadır.",
+    "spoken_text": "on yedi Jüpiter kütlesine sahip bu dev gaz gezegeni, yıldızından dört yüz kırk astronomik birim uzaklıktaki konumuyla gezegen oluşum teorilerini zorlamaktadır."
+  },
+  {
+    "id": "news_031",
+    "raw_text": "Artemis III'ün Dünya yörüngesinde test edilerek 2028'de Ay'a iniş planlanması, insanlı Ay misyonlarının yeni takvimini netleştiriyor.",
+    "spoken_text": "Artemis III'ün Dünya yörüngesinde test edilerek iki bin yirmi sekiz'de Ay'a iniş planlanması, insanlı Ay misyonlarının yeni takvimini netleştiriyor."
+  },
+  {
+    "id": "news_032",
+    "raw_text": "Mars uydularından ilk kez örnek getirecek bu iş birliği, gök cisimlerinin kökenini ve Güneş Sistemi'nin erken evrimini aydınlatabilir.",
+    "spoken_text": "Mars uydularından ilk kez örnek getirecek bu iş birliği, gök cisimlerinin kökenini ve Güneş Sistemi'nin erken evrimini aydınlatabilir."
+  },
+  {
+    "id": "news_033",
+    "raw_text": "NASA'nın Kasım ayı gökyüzü rehberi; Torit ve Leonit meteor yağmurlarını, Jüpiter ile Mars'ın yakınlaşmasını ve süper ayı öne çıkarıyor.",
+    "spoken_text": "Nasa'nın Kasım ayı gökyüzü rehberi; Torit ve Leonit meteor yağmurlarını, Jüpiter ile Mars'ın yakınlaşmasını ve süper ayı öne çıkarıyor."
+  },
+  {
+    "id": "news_034",
+    "raw_text": "Sky & Telescope tarafından yayınlanan Kasım ayı gökyüzü rehberi podcast'i, bu ay tepemizde belirecek yıldızları ve gezegenleri tanıtıyor.",
+    "spoken_text": "Sky & Telescope tarafından yayınlanan Kasım ayı gökyüzü rehberi podcast'i, bu ay tepemizde belirecek yıldızları ve gezegenleri tanıtıyor."
+  },
+  {
+    "id": "news_035",
+    "raw_text": "Phobos'tan getirilecek ilk yüzey örnekleri, Mars uydularının yakalanmış asteroit mi yoksa çarpışma artığı mı olduğu sorusunu aydınlatacak.",
+    "spoken_text": "Phobos'tan getirilecek ilk yüzey örnekleri, Mars uydularının yakalanmış asteroit mi yoksa çarpışma artığı mı olduğu sorusunu aydınlatacak."
+  },
+  {
+    "id": "news_036",
+    "raw_text": "Aynı sabah saatlerinde dört gezegenin (Jüpiter, Mars, Venüs, Merkür) bir arada gözlemlenebilmesi açısından heyecan verici bir gök olayıdır.",
+    "spoken_text": "Aynı sabah saatlerinde dört gezegenin (Jüpiter, Mars, Venüs, Merkür) bir arada gözlemlenebilmesi açısından heyecan verici bir gök olayıdır."
+  },
+  {
+    "id": "news_037",
+    "raw_text": "Bu keşif, nötron yıldızları ve kara delikler arasındaki kütle sınırını anlayarak yıldız evrimi modellerini geliştirmemize yardımcı olabilir.",
+    "spoken_text": "Bu keşif, nötron yıldızları ve kara delikler arasındaki kütle sınırını anlayarak yıldız evrimi modellerini geliştirmemize yardımcı olabilir."
+  },
+  {
+    "id": "news_038",
+    "raw_text": "James Webb Uzay Teleskobu, Samanyolu'nun bir uydu galaksisinde 161.000 ışık yılı uzakta bulunan yeni bir yıldız oluşum bölgesini gözlemledi.",
+    "spoken_text": "Ceyms Veb Uzay Teleskobu, Samanyolu'nun bir uydu galaksisinde 161.000 ışık yılı uzakta bulunan yeni bir yıldız oluşum bölgesini gözlemledi."
+  },
+  {
+    "id": "news_039",
+    "raw_text": "Hubble ve JWST'nin ortak gözlemleri, yıldız geribildiriminin ve ortam kimyasının yıldız doğumunu nasıl yönlendirdiğini doğrudan aydınlatıyor.",
+    "spoken_text": "Habıl ve James Webb Uzay Teleskobu'nin ortak gözlemleri, yıldız geribildiriminin ve ortam kimyasının yıldız doğumunu nasıl yönlendirdiğini doğrudan aydınlatıyor."
+  },
+  {
+    "id": "news_040",
+    "raw_text": "Zombi ötegezegenler, yıldız evriminin son aşamalarında gezegen sistemlerinin ve Güneş sistemimizin nasıl yok olabileceğini anlamamızı sağlar.",
+    "spoken_text": "Zombi ötegezegenler, yıldız evriminin son aşamalarında gezegen sistemlerinin ve Güneş sistemimizin nasıl yok olabileceğini anlamamızı sağlar."
+  },
+  {
+    "id": "news_041",
+    "raw_text": "1,282 Jüpiter kütlesine sahip TOI-5217 A b'nin keşfi, yıldızına yakın yörüngedeki dev ötegezegenlerin özelliklerini anlamamıza katkı sağlıyor.",
+    "spoken_text": "bir virgül iki sekiz iki Jüpiter kütlesine sahip te o i beş bin iki yüz on yedi A b'nin keşfi, yıldızına yakın yörüngedeki dev ötegezegenlerin özelliklerini anlamamıza katkı sağlıyor."
+  },
+  {
+    "id": "news_042",
+    "raw_text": "Güneş Sistemi'ndeki gezegenlerin yörünge hareketlerini çıplak gözle ve amatör teleskoplarla incelemek için nadir bir gökyüzü dizilimi sunuyor.",
+    "spoken_text": "Güneş Sistemi'ndeki gezegenlerin yörünge hareketlerini çıplak gözle ve amatör teleskoplarla incelemek için nadir bir gökyüzü dizilimi sunuyor."
+  },
+  {
+    "id": "news_043",
+    "raw_text": "İlk kez 2007 yılında keşfedilen CT Chamaeleontis b, K-tipi bir yıldızın yörüngesinde dolanan 17 Jüpiter kütlesinde dev bir gaz ötegezegenidir.",
+    "spoken_text": "İlk kez iki bin yedi yılında keşfedilen CT Chamaeleontis b, K tipi bir yıldızın yörüngesinde dolanan on yedi Jüpiter kütlesinde dev bir gaz ötegezegenidir."
+  },
+  {
+    "id": "news_044",
+    "raw_text": "Kasım 2026 gökyüzü; Satürn'ün uydularının geçişleri, Ay-Ülker buluşması ve sabah göğündeki gezegen dizilimiyle nadir gözlem fırsatları sunuyor.",
+    "spoken_text": "Kasım iki bin yirmi altı gökyüzü; Satürn'ün uydularının geçişleri, Ay Ülker buluşması ve sabah göğündeki gezegen dizilimiyle nadir gözlem fırsatları sunuyor."
+  },
+  {
+    "id": "news_045",
+    "raw_text": "Hem Ay'ın özgün jeolojik yapısı Messier kraterini hem de Jüpiter'in uyduları arasındaki nadir bir örtülmeyi aynı dönemde izleme fırsatı sunuyor.",
+    "spoken_text": "Hem Ay'ın özgün jeolojik yapısı Messier kraterini hem de Jüpiter'in uyduları arasındaki nadir bir örtülmeyi aynı dönemde izleme fırsatı sunuyor."
+  },
+  {
+    "id": "news_046",
+    "raw_text": "Sekiz dakikalık dönüş periyoduna sahip ölü bir yıldız ile Güneş benzeri bir yıldızın nadir eşleşmesi ilk kez radyo sinyalleriyle ilişkilendirildi.",
+    "spoken_text": "Sekiz dakikalık dönüş periyoduna sahip ölü bir yıldız ile Güneş benzeri bir yıldızın nadir eşleşmesi ilk kez radyo sinyalleriyle ilişkilendirildi."
+  },
+  {
+    "id": "news_047",
+    "raw_text": "Araştırmacılar, yıldızın dönemsel patlamalarının arkasında bir kara delik veya nötron yıldızıyla olan ikili sistem ilişkisinin yattığını keşfetti.",
+    "spoken_text": "Araştırmacılar, yıldızın dönemsel patlamalarının arkasında bir kara delik veya nötron yıldızıyla olan ikili sistem ilişkisinin yattığını keşfetti."
+  },
+  {
+    "id": "news_048",
+    "raw_text": "Galaksi merkezindeki iplikçiklerin modellenmesi, kara delik çevresindeki manyetik alanların ve kozmik parçacık hızlanmasının sırlarını aydınlatıyor.",
+    "spoken_text": "Galaksi merkezindeki iplikçiklerin modellenmesi, kara delik çevresindeki manyetik alanların ve kozmik parçacık hızlanmasının sırlarını aydınlatıyor."
+  },
+  {
+    "id": "news_049",
+    "raw_text": "Tethys'in Satürn yüzeyinden gölgesiyle birlikte geçişi, gezegen-uydu yörünge mekaniğinin yeryüzünden yüksek hassasiyetle izlenmesine olanak tanıyor.",
+    "spoken_text": "Tethys'in Satürn yüzeyinden gölgesiyle birlikte geçişi, gezegen uydu yörünge mekaniğinin yeryüzünden yüksek hassasiyetle izlenmesine olanak tanıyor."
+  },
+  {
+    "id": "news_050",
+    "raw_text": "Satürn'ün parıldadığı bu dönemde, Yaz Üçgeni etkisini sürdürürken son dördün safhasındaki Ay, şafak vakti Mars, Jüpiter ve Regulus'un yanından geçiyor.",
+    "spoken_text": "Satürn'ün parıldadığı bu dönemde, Yaz Üçgeni etkisini sürdürürken son dördün safhasındaki Ay, şafak vakti Mars, Jüpiter ve Regulus'un yanından geçiyor."
+  },
+  {
+    "id": "news_051",
+    "raw_text": "Ay'ın Jüpiter gibi dev bir gezegeni bütünüyle örtmesi nadir gerçekleşen bir olay olup göksel yörünge hareketlerinin hassasiyetini gözler önüne seriyor.",
+    "spoken_text": "Ay'ın Jüpiter gibi dev bir gezegeni bütünüyle örtmesi nadir gerçekleşen bir olay olup göksel yörünge hareketlerinin hassasiyetini gözler önüne seriyor."
+  },
+  {
+    "id": "news_052",
+    "raw_text": "Avcı Bulutsusu'ndaki gezegen oluşturan gaz ve toz disklerinin yıldızlardan daha genç görünmesi, olası bir yıldız çarpışması senaryosuyla aydınlatılıyor.",
+    "spoken_text": "Avcı Bulutsusu'ndaki gezegen oluşturan gaz ve toz disklerinin yıldızlardan daha genç görünmesi, olası bir yıldız çarpışması senaryosuyla aydınlatılıyor."
+  },
+  {
+    "id": "news_053",
+    "raw_text": "Venüs'ün kavuşumla ayrılmasının ardından Satürn, kasım ayında güney yarımkürede gün batımında çıplak gözle seçilebilen yegane parlak gezegen haline geldi.",
+    "spoken_text": "Venüs'ün kavuşumla ayrılmasının ardından Satürn, kasım ayında güney yarımkürede gün batımında çıplak gözle seçilebilen yegane parlak gezegen haline geldi."
+  },
+  {
+    "id": "news_054",
+    "raw_text": "SN 2023ixf Süpernovası Bir Nötron Yıldızı mı Yoksa Kara Delik mi Doğurdu?",
+    "spoken_text": "SN 2023ixf Süpernovası Bir Nötron Yıldızı mı Yoksa Kara Delik mi Doğurdu?"
+  },
+  {
+    "id": "news_055",
+    "raw_text": "Artemis IV kapsamında Starship'in Ay inişi için iki farklı yörüngede kaç ikmal uçuşu yapacağının belirsizliğini ve görevin lojistik zorluğunu ortaya koyuyor.",
+    "spoken_text": "Artemis IV kapsamında Starşip'in Ay inişi için iki farklı yörüngede kaç ikmal uçuşu yapacağının belirsizliğini ve görevin lojistik zorluğunu ortaya koyuyor."
+  },
+  {
+    "id": "news_056",
+    "raw_text": "Maddeyle etkileşmeyen nötrinoların kaynağını radyo teleskoplarıyla belirlemek, süpernovalar ve yüksek enerjili kozmik süreçlerin gizemini doğrudan çözebilir.",
+    "spoken_text": "Maddeyle etkileşmeyen nötrinoların kaynağını radyo teleskoplarıyla belirlemek, süpernovalar ve yüksek enerjili kozmik süreçlerin gizemini doğrudan çözebilir."
+  },
+  {
+    "id": "news_057",
+    "raw_text": "ALMA ve VLA radyo teleskoplarıyla yapılan gözlemler, Betelgeuse yıldızının atmosferindeki değişimlerin yakın bir yoldaş yıldıza işaret ettiğini ortaya koydu.",
+    "spoken_text": "Alma ve VLA radyo teleskoplarıyla yapılan gözlemler, Bitılcus yıldızının atmosferindeki değişimlerin yakın bir yoldaş yıldıza işaret ettiğini ortaya koydu."
+  },
+  {
+    "id": "news_058",
+    "raw_text": "Satürn'ün buzlu uydusu Tethys, halkalı gezegenin diski önünden geçerek yüzeye gölgesini düşürüyor; bu olay gözlemciler için ayın en elverişli geçişini sunuyor.",
+    "spoken_text": "Satürn'ün buzlu uydusu Tethys, halkalı gezegenin diski önünden geçerek yüzeye gölgesini düşürüyor; bu olay gözlemciler için ayın en elverişli geçişini sunuyor."
+  },
+  {
+    "id": "news_059",
+    "raw_text": "En uzak hızlı radyo patlamasının ana galaksisinin belirlenmesi, bu gizemli kozmik enerji patlamalarının nasıl ve nerede oluştuğunu aydınlatmaya yardımcı oluyor.",
+    "spoken_text": "En uzak hızlı radyo patlamasının ana galaksisinin belirlenmesi, bu gizemli kozmik enerji patlamalarının nasıl ve nerede oluştuğunu aydınlatmaya yardımcı oluyor."
+  },
+  {
+    "id": "news_060",
+    "raw_text": "Yakın bir ikili yıldız sisteminde Dünya boyutlarında bir gezegenin kararlı bir yörüngede hayatta kalabileceğini kanıtlayarak ötegezegen modellerini genişletiyor.",
+    "spoken_text": "Yakın bir ikili yıldız sisteminde Dünya boyutlarında bir gezegenin kararlı bir yörüngede hayatta kalabileceğini kanıtlayarak ötegezegen modellerini genişletiyor."
+  },
+  {
+    "id": "news_061",
+    "raw_text": "NASA ve SpaceX ortaklığında yürütülen Crew-12 misyonu, Uluslararası Uzay İstasyonu'nda geçirdiği sekiz aylık yoğun mesainin ardından Dünya'ya dönüş için ayrıldı.",
+    "spoken_text": "Nasa ve Speys İks ortaklığında yürütülen Crew on iki misyonu, Uluslararası Uzay İstasyonu'nda geçirdiği sekiz aylık yoğun mesainin ardından Dünya'ya dönüş için ayrıldı."
+  },
+  {
+    "id": "news_062",
+    "raw_text": "Gökbilimciler, Güneş'ten daha düşük kütleli bir nötron yıldızının karıştığı olası bir çarpışmayı ve bunun SN 2025ulz süpernovasıyla olan karmaşık bağını inceliyor.",
+    "spoken_text": "Gökbilimciler, Güneş'ten daha düşük kütleli bir nötron yıldızının karıştığı olası bir çarpışmayı ve bunun SN 2025ulz süpernovasıyla olan karmaşık bağını inceliyor."
+  },
+  {
+    "id": "news_063",
+    "raw_text": "Fırında test edilen NASA uzay aracından ölmekte olan bir yıldızın çevresinde doğan olası gezegene ve Mars yanardağındaki buluta uzanan çarpıcı gelişmeler duyuruldu.",
+    "spoken_text": "Fırında test edilen Nasa uzay aracından ölmekte olan bir yıldızın çevresinde doğan olası gezegene ve Mars yanardağındaki buluta uzanan çarpıcı gelişmeler duyuruldu."
+  },
+  {
+    "id": "news_064",
+    "raw_text": "Devasa kara deliklerin etrafında Güneş fırtınalarına benzer manyetik patlamaların bulunması, galaksi evrimi ve kara delik enerjisi modellerini baştan şekillendiriyor.",
+    "spoken_text": "Devasa kara deliklerin etrafında Güneş fırtınalarına benzer manyetik patlamaların bulunması, galaksi evrimi ve kara delik enerjisi modellerini baştan şekillendiriyor."
+  },
+  {
+    "id": "news_065",
+    "raw_text": "Güneş altı kütleli nötron yıldızı çarpışması ve süpernova arasındaki olası bağ, kompakt cisimlerin fiziğini ve evrendeki ağır element üretimini yeniden tanımlayabilir.",
+    "spoken_text": "Güneş altı kütleli nötron yıldızı çarpışması ve süpernova arasındaki olası bağ, kompakt cisimlerin fiziğini ve evrendeki ağır element üretimini yeniden tanımlayabilir."
+  },
+  {
+    "id": "news_066",
+    "raw_text": "Güneş sisteminin iki parlak gezegeni Jüpiter ve Mars, 15 Kasım gecesi Aslan Takımyıldızı sınırları içinde gökyüzünde birbirlerine son derece yakın bir konumda parıldayacak.",
+    "spoken_text": "Güneş sisteminin iki parlak gezegeni Jüpiter ve Mars, on beş Kasım gecesi Aslan Takımyıldızı sınırları içinde gökyüzünde birbirlerine son derece yakın bir konumda parıldayacak."
+  },
+  {
+    "id": "news_067",
+    "raw_text": "Ekim ayı gökyüzü gözlemcileri için görsel bir şölen sunuyor; akşam saatlerinde Ay Yay Takımyıldızı'nda yer alırken, sabaha karşı Mars, Jüpiter ve Regulus bir araya geliyor.",
+    "spoken_text": "Ekim ayı gökyüzü gözlemcileri için görsel bir şölen sunuyor; akşam saatlerinde Ay Yay Takımyıldızı'nda yer alırken, sabaha karşı Mars, Jüpiter ve Regulus bir araya geliyor."
+  },
+  {
+    "id": "news_068",
+    "raw_text": "Gökbilimciler, James Webb Uzay Teleskobu (JWST) verilerini kullanarak yıldız parıltısında gizlenen sönük ötegezegenleri tespit etmeyi kolaylaştıran yeni bir yöntem geliştirdi.",
+    "spoken_text": "Gökbilimciler, Ceyms Veb Uzay Teleskobu (James Webb Uzay Teleskobu) verilerini kullanarak yıldız parıltısında gizlenen sönük ötegezegenleri tespit etmeyi kolaylaştıran yeni bir yöntem geliştirdi."
+  },
+  {
+    "id": "news_069",
+    "raw_text": "SpaceX, Falcon 9 roketiyle Starlink internet uydularını yörüngeye taşımaya hazırlanırken Hindistan da kendi seyrüsefer uydu takımını yeniden inşa etme çalışmalarını sürdürüyor.",
+    "spoken_text": "Speys İks, Falkon dokuz roketiyle Starlink internet uydularını yörüngeye taşımaya hazırlanırken Hindistan da kendi seyrüsefer uydu takımını yeniden inşa etme çalışmalarını sürdürüyor."
+  },
+  {
+    "id": "news_070",
+    "raw_text": "SpaceX'in devasa Starship roketi 13 Kasım'da yörünge uçuşu için fırlatılacak.",
+    "spoken_text": "Speys İks'in devasa Starşip roketi on üç Kasım'da yörünge uçuşu için fırlatılacak."
+  },
+  {
+    "id": "news_071",
+    "raw_text": "Mars ile Jüpiter'in yakınlaşması ise ayın en dikkat çeken gök olayları arasında.",
+    "spoken_text": "Mars ile Jüpiter'in yakınlaşması ise ayın en dikkat çeken gök olayları arasında."
+  },
+  {
+    "id": "news_072",
+    "raw_text": "NASA, Artemis III projesi kapsamında Ay'a insanlı bir görev göndermeyi planlıyor.",
+    "spoken_text": "Nasa, Artemis III projesi kapsamında Ay'a insanlı bir görev göndermeyi planlıyor."
+  },
+  {
+    "id": "news_073",
+    "raw_text": "Aynı zamanda Kızıl Gezegen'in yörüngesinden Dünya'ya dönen ilk uzay aracı olacak.",
+    "spoken_text": "Aynı zamanda Kızıl Gezegen'in yörüngesinden Dünya'ya dönen ilk uzay aracı olacak."
+  },
+  {
+    "id": "news_074",
+    "raw_text": "Bu kozmik yapılar, aynı zamanda yeni yıldızların şekillendiği kilit doğum alanlarıdır.",
+    "spoken_text": "Bu kozmik yapılar, aynı zamanda yeni yıldızların şekillendiği kilit doğum alanlarıdır."
+  },
+  {
+    "id": "news_075",
+    "raw_text": "NASA'nın Hubble uzay teleskobu, uzayın derinliklerindeki bir galaksi kümesini yakaladı.",
+    "spoken_text": "Nasa'nın Habıl uzay teleskobu, uzayın derinliklerindeki bir galaksi kümesini yakaladı."
+  },
+  {
+    "id": "news_076",
+    "raw_text": "Güneş Sistemi'nin Yakınlarında Gizlenen Yıldız Kütleli Kara Delikler Tespit Edilebilir mi?",
+    "spoken_text": "Güneş Sistemi'nin Yakınlarında Gizlenen Yıldız Kütleli Kara Delikler Tespit Edilebilir mi?"
+  },
+  {
+    "id": "news_077",
+    "raw_text": "Bu keşif, galaksiler arası gelgit kalıntılarını ve kozmik ağdan madde akışını aydınlatıyor.",
+    "spoken_text": "Bu keşif, galaksiler arası gelgit kalıntılarını ve kozmik ağdan madde akışını aydınlatıyor."
+  },
+  {
+    "id": "news_078",
+    "raw_text": "Sistem, her sekiz dakikada bir dönen ölü bir yıldız ile Güneş benzeri bir yıldızdan oluşuyor.",
+    "spoken_text": "Sistem, her sekiz dakikada bir dönen ölü bir yıldız ile Güneş benzeri bir yıldızdan oluşuyor."
+  },
+  {
+    "id": "news_079",
+    "raw_text": "Bu gezegenlerin Güneş'in kütlesinin %7-60'una sahip yıldızların etrafında döndüğü belirlendi.",
+    "spoken_text": "Bu gezegenlerin Güneş'in kütlesinin yüzde yedi altmış'una sahip yıldızların etrafında döndüğü belirlendi."
+  },
+  {
+    "id": "news_080",
+    "raw_text": "Gelecekte Mars'a ayak basacak kaşiflerin Dünya'daki gibi belirgin bir Kutup Yıldızı olmayacak.",
+    "spoken_text": "Gelecekte Mars'a ayak basacak kaşiflerin Dünya'daki gibi belirgin bir Kutup Yıldızı olmayacak."
+  },
+  {
+    "id": "news_081",
+    "raw_text": "Avrupa Uzay Ajansı (ESA), düşük dünya yörüngesindeki uydu sayısının hızla arttığını rapor etti.",
+    "spoken_text": "Avrupa Uzay Ajansı (Esa), düşük dünya yörüngesindeki uydu sayısının hızla arttığını rapor etti."
+  },
+  {
+    "id": "news_082",
+    "raw_text": "Noel döneminde gezegenimizin etrafında dönecek olan bu uzay kayası yakında yörüngeden ayrılacak.",
+    "spoken_text": "Noel döneminde gezegenimizin etrafında dönecek olan bu uzay kayası yakında yörüngeden ayrılacak."
+  },
+  {
+    "id": "news_083",
+    "raw_text": "Bu gök olayı sırasında Ay, Satürn gezegeninin yakınında ve Koç takımyıldızının önünde yer alacak.",
+    "spoken_text": "Bu gök olayı sırasında Ay, Satürn gezegeninin yakınında ve Koç takımyıldızının önünde yer alacak."
+  },
+  {
+    "id": "news_084",
+    "raw_text": "NASA, Artemis III görevinin resmi takvimini güncelleyerek Ay'a iniş sürecini yeniden yapılandırdı.",
+    "spoken_text": "Nasa, Artemis III görevinin resmi takvimini güncelleyerek Ay'a iniş sürecini yeniden yapılandırdı."
+  },
+  {
+    "id": "news_085",
+    "raw_text": "Derleme, teleskopların evrenin tarihini ve yıldız oluşum süreçlerini nasıl aydınlattığını sergiliyor.",
+    "spoken_text": "Derleme, teleskopların evrenin tarihini ve yıldız oluşum süreçlerini nasıl aydınlattığını sergiliyor."
+  },
+  {
+    "id": "news_086",
+    "raw_text": "Hubble Uzay Teleskobu, beyaz cüce yıldız HS 0209+0832'nin etrafında ikinci nesil bir gezegen keşfetti.",
+    "spoken_text": "Habıl Uzay Teleskobu, beyaz cüce yıldız HS iki yüz dokuz+sekiz yüz otuz iki'nin etrafında ikinci nesil bir gezegen keşfetti."
+  },
+  {
+    "id": "news_087",
+    "raw_text": "SpaceX, Cadılar Bayramı gecesinin hemen ardından 27 adet Starlink internet uydusunu yörüngeye fırlattı.",
+    "spoken_text": "Speys İks, Cadılar Bayramı gecesinin hemen ardından yirmi yedi adet Starlink internet uydusunu yörüngeye fırlattı."
+  },
+  {
+    "id": "news_088",
+    "raw_text": "Satürn'ün yaklaşık 80 günde yörüngesini tamamlayan gizemli uydusu Iapetus, üst kavuşum konumuna ulaşıyor.",
+    "spoken_text": "Satürn'ün yaklaşık seksen günde yörüngesini tamamlayan gizemli uydusu Iapetus, üst kavuşum konumuna ulaşıyor."
+  },
+  {
+    "id": "news_089",
+    "raw_text": "James Webb Uzay Teleskobu, Ay'ı doğuran kadim çarpmalara benzeyen devasa gezegen çarpışmalarını inceledi.",
+    "spoken_text": "Ceyms Veb Uzay Teleskobu, Ay'ı doğuran kadim çarpmalara benzeyen devasa gezegen çarpışmalarını inceledi."
+  },
+  {
+    "id": "news_090",
+    "raw_text": "Keşif, son derece sıcak yıldızların yörüngelerindeki gezegen barınma dinamiklerini baştan tanımlayabilir.",
+    "spoken_text": "Keşif, son derece sıcak yıldızların yörüngelerindeki gezegen barınma dinamiklerini baştan tanımlayabilir."
+  },
+  {
+    "id": "news_091",
+    "raw_text": "Keşfedilen ultra sönük cüce galaksi ve küresel yıldız kümesi, galaksimizin evrimsel geçmişine ışık tutuyor.",
+    "spoken_text": "Keşfedilen ultra sönük cüce galaksi ve küresel yıldız kümesi, galaksimizin evrimsel geçmişine ışık tutuyor."
+  },
+  {
+    "id": "news_092",
+    "raw_text": "Avcı Kuşağı yıldızlarının hizasını takip ederek bu ışıltılı yıldızı gökyüzünde kolayca ayırt edebilirsiniz.",
+    "spoken_text": "Avcı Kuşağı yıldızlarının hizasını takip ederek bu ışıltılı yıldızı gökyüzünde kolayca ayırt edebilirsiniz."
+  },
+  {
+    "id": "news_093",
+    "raw_text": "Araştırma, ötegezegen sistemlerinin ev sahibi yıldızlarına bağlı iki ana aileye ayrıldığını ortaya çıkardı.",
+    "spoken_text": "Araştırma, ötegezegen sistemlerinin ev sahibi yıldızlarına bağlı iki ana aileye ayrıldığını ortaya çıkardı."
+  },
+  {
+    "id": "news_094",
+    "raw_text": "SpaceX, 23 Ekim'de Kaliforniya'dan fırlattığı Falcon 9 roketiyle 27 yeni Starlink uydusunu yörüngeye taşıdı.",
+    "spoken_text": "Speys İks, yirmi üç Ekim'de Kaliforniya'dan fırlattığı Falkon dokuz roketiyle yirmi yedi yeni Starlink uydusunu yörüngeye taşıdı."
+  },
+  {
+    "id": "news_095",
+    "raw_text": "Mars uydularına yönelik görevler ve Artemis programının yeni iniş sahaları uzay keşiflerini şekillendiriyor.",
+    "spoken_text": "Mars uydularına yönelik görevler ve Artemis programının yeni iniş sahaları uzay keşiflerini şekillendiriyor."
+  },
+  {
+    "id": "news_096",
+    "raw_text": "SpaceX, Uzay Geliştirme Ajansı için 21 veri aktarım uydusunu yörüngeye taşıyacak Tranche 1 görevini erteledi.",
+    "spoken_text": "Speys İks, Uzay Geliştirme Ajansı için yirmi bir veri aktarım uydusunu yörüngeye taşıyacak Tranche bir görevini erteledi."
+  },
+  {
+    "id": "news_097",
+    "raw_text": "En yakın yıldız komşumuz Proxima Centauri'yi keşfederek Güneş Sistemi'nin kozmik çevresini anlamamızı sağladı.",
+    "spoken_text": "En yakın yıldız komşumuz Proxima Centauri'yi keşfederek Güneş Sistemi'nin kozmik çevresini anlamamızı sağladı."
+  },
+  {
+    "id": "news_098",
+    "raw_text": "Yıldızına son derece yakın yörüngede dönen ötegezegen TOI-561 b'nin atmosferini kaybetmiş olması bekleniyordu.",
+    "spoken_text": "Yıldızına son derece yakın yörüngede dönen ötegezegen te o i beş yüz altmış bir b'nin atmosferini kaybetmiş olması bekleniyordu."
+  },
+  {
+    "id": "news_099",
+    "raw_text": "Satürn'ün uydularının çeşitliliğini ortaya koyan ve gezegen astronomisinde devrim yaratan tarihi bir keşiftir.",
+    "spoken_text": "Satürn'ün uydularının çeşitliliğini ortaya koyan ve gezegen astronomisinde devrim yaratan tarihi bir keşiftir."
+  },
+  {
+    "id": "news_100",
+    "raw_text": "Phobos'tan doğrudan numune toplayıp Dünya'ya getirecek olan ilk görev, Mars uydularının kökenini aydınlatacak.",
+    "spoken_text": "Phobos'tan doğrudan numune toplayıp Dünya'ya getirecek olan ilk görev, Mars uydularının kökenini aydınlatacak."
+  },
+  {
+    "id": "news_101",
+    "raw_text": "Ölen yıldızların etrafındaki gezegenlerin akıbetini ve sistemlerin hayatta kalma mekanizmalarını aydınlatıyor.",
+    "spoken_text": "Ölen yıldızların etrafındaki gezegenlerin akıbetini ve sistemlerin hayatta kalma mekanizmalarını aydınlatıyor."
+  },
+  {
+    "id": "news_102",
+    "raw_text": "NASA, Satürn'ün gizemli uydusu Titan'ı keşfedecek Dragonfly görevi kapsamında isim toplama kampanyası başlattı.",
+    "spoken_text": "Nasa, Satürn'ün gizemli uydusu Titan'ı keşfedecek Dregınflay görevi kapsamında isim toplama kampanyası başlattı."
+  },
+  {
+    "id": "news_103",
+    "raw_text": "NASA Science kataloğuna eklenen bu hedef, ötegezegen ve yıldız araştırmaları için yeni gözlem verileri sunuyor.",
+    "spoken_text": "Nasa Science kataloğuna eklenen bu hedef, ötegezegen ve yıldız araştırmaları için yeni gözlem verileri sunuyor."
+  },
+  {
+    "id": "news_104",
+    "raw_text": "Bilim insanları, kozmik nötrinoların kaynaklarını saptamak için radyo teleskoplarından yararlanmayı hedefliyor.",
+    "spoken_text": "Bilim insanları, kozmik nötrinoların kaynaklarını saptamak için radyo teleskoplarından yararlanmayı hedefliyor."
+  },
+  {
+    "id": "news_105",
+    "raw_text": "Ay'ın yörünge uç noktası ve M33 galaksisinin gözlem koşulları gibi haftalık önemli gök olaylarını özetlemektedir.",
+    "spoken_text": "Ay'ın yörünge uç noktası ve M üç üç galaksisinin gözlem koşulları gibi haftalık önemli gök olaylarını özetlemektedir."
+  },
+  {
+    "id": "news_106",
+    "raw_text": "Bu yıldızların süpernova patlamalarıyla çökmesi, günümüzdeki dev kara deliklerin tohumlarını oluşturmuş olabilir.",
+    "spoken_text": "Bu yıldızların süpernova patlamalarıyla çökmesi, günümüzdeki dev kara deliklerin tohumlarını oluşturmuş olabilir."
+  },
+  {
+    "id": "news_107",
+    "raw_text": "Mariner 9, başka bir gezegenin yörüngesine giren ilk uzay aracı olarak gezegen keşiflerinde yeni bir çağ başlattı.",
+    "spoken_text": "Mariner dokuz, başka bir gezegenin yörüngesine giren ilk uzay aracı olarak gezegen keşiflerinde yeni bir çağ başlattı."
+  },
+  {
+    "id": "news_108",
+    "raw_text": "Ekim ayında bir teknoloji gösterimi amacıyla uzaya fırlatılan NASA destekli küçük uydu ile iletişim tamamen koptu.",
+    "spoken_text": "Ekim ayında bir teknoloji gösterimi amacıyla uzaya fırlatılan Nasa destekli küçük uydu ile iletişim tamamen koptu."
+  },
+  {
+    "id": "news_109",
+    "raw_text": "Yörüngedeki uydular, Weddell Denizi'nden ayrılan devasa A-81 buzdağının açık denizlerdeki yolculuğunu gözlemliyor.",
+    "spoken_text": "Yörüngedeki uydular, Weddell Denizi'nden ayrılan devasa A seksen bir buzdağının açık denizlerdeki yolculuğunu gözlemliyor."
+  },
+  {
+    "id": "news_110",
+    "raw_text": "Gökyüzü meraklıları için Ay'ın Satürn ve Ülker yıldız kümesiyle olan görsel hizalanmasını izleme olanağı sağlıyor.",
+    "spoken_text": "Gökyüzü meraklıları için Ay'ın Satürn ve Ülker yıldız kümesiyle olan görsel hizalanmasını izleme olanağı sağlıyor."
+  },
+  {
+    "id": "news_111",
+    "raw_text": "Ay, 6 Ekim tarihinde Jüpiter'in tam önünden geçerek dev gaz gezegenini yaklaşık 1 saat boyunca gökyüzünde gizledi.",
+    "spoken_text": "Ay, altı Ekim tarihinde Jüpiter'in tam önünden geçerek dev gaz gezegenini yaklaşık bir saat boyunca gökyüzünde gizledi."
+  },
+  {
+    "id": "news_112",
+    "raw_text": "Yıldızına son derece yakın yörüngede dönen Neptün benzeri yapısıyla gezegen göçü ve yapısını anlamaya katkı sağlar.",
+    "spoken_text": "Yıldızına son derece yakın yörüngede dönen Neptün benzeri yapısıyla gezegen göçü ve yapısını anlamaya katkı sağlar."
+  },
+  {
+    "id": "news_113",
+    "raw_text": "NASA, halkı Dragonfly döner kanatlı hava aracıyla Satürn’ün devasa uydusu Titán’a adlarını göndermeye davet ediyor.",
+    "spoken_text": "Nasa, halkı Dregınflay döner kanatlı hava aracıyla Satürn’ün devasa uydusu Titán’a adlarını göndermeye davet ediyor."
+  },
+  {
+    "id": "news_114",
+    "raw_text": "NASA, astronotları yeniden Ay yüzeyine indirmeyi hedefleyen Artemis III görevinin güncel yol haritasını paylaşıyor.",
+    "spoken_text": "Nasa, astronotları yeniden Ay yüzeyine indirmeyi hedefleyen Artemis III görevinin güncel yol haritasını paylaşıyor."
+  },
+  {
+    "id": "news_115",
+    "raw_text": "Güneş Sistemi'ne yaklaşık 50 ışık yılı mesafede yıldız kütleli kara deliklerin bulunması gerektiği tahmin ediliyor.",
+    "spoken_text": "Güneş Sistemi'ne yaklaşık elli ışık yılı mesafede yıldız kütleli kara deliklerin bulunması gerektiği tahmin ediliyor."
+  },
+  {
+    "id": "news_116",
+    "raw_text": "Bu yüksek hızlı yıldızların dinamikleri, galaksimizin merkezini ve evrimini aydınlatmada kritik bir rol üstleniyor.",
+    "spoken_text": "Bu yüksek hızlı yıldızların dinamikleri, galaksimizin merkezini ve evrimini aydınlatmada kritik bir rol üstleniyor."
+  },
+  {
+    "id": "news_117",
+    "raw_text": "Güneş Sistemi dışından gelen üçüncü yıldızlararası nesne 3I/ATLAS, James Webb Uzay Teleskobu ile detaylıca incelendi.",
+    "spoken_text": "Güneş Sistemi dışından gelen üçüncü yıldızlararası nesne üç i Atlas, Ceyms Veb Uzay Teleskobu ile detaylıca incelendi."
+  },
+  {
+    "id": "news_118",
+    "raw_text": "Ay ile Jüpiter'in yakınlaşması, gökyüzü meraklıları için Kasım ayında iki kez izlenebilecek görsel bir şölen sunuyor.",
+    "spoken_text": "Ay ile Jüpiter'in yakınlaşması, gökyüzü meraklıları için Kasım ayında iki kez izlenebilecek görsel bir şölen sunuyor."
+  },
+  {
+    "id": "news_119",
+    "raw_text": "Bu keşif, nötron yıldızları ile kara delikler arasındaki bilinmeyen kütle aralığının anlaşılmasına katkı sağlayabilir.",
+    "spoken_text": "Bu keşif, nötron yıldızları ile kara delikler arasındaki bilinmeyen kütle aralığının anlaşılmasına katkı sağlayabilir."
+  },
+  {
+    "id": "news_120",
+    "raw_text": "NASA, Hubble Uzay Teleskobu tarafından kaydedilen seçkin galaksi görüntülerinden oluşan özel bir koleksiyon yayınladı.",
+    "spoken_text": "Nasa, Habıl Uzay Teleskobu tarafından kaydedilen seçkin galaksi görüntülerinden oluşan özel bir koleksiyon yayınladı."
+  },
+  {
+    "id": "news_121",
+    "raw_text": "NASA, kamuoyunu Dragonfly döner kanatlı hava aracı vasıtasıyla adlarını Satürn’ün uydusu Titán’a göndermeye çağırıyor.",
+    "spoken_text": "Nasa, kamuoyunu Dregınflay döner kanatlı hava aracı vasıtasıyla adlarını Satürn’ün uydusu Titán’a göndermeye çağırıyor."
+  },
+  {
+    "id": "news_122",
+    "raw_text": "Görev, NASA'nın 2022'deki DART çarpışmasının ardından asteroit üzerinde bıraktığı etkileri ayrıntılı şekilde inceliyor.",
+    "spoken_text": "Görev, Nasa'nın iki bin yirmi iki'deki Dart çarpışmasının ardından asteroit üzerinde bıraktığı etkileri ayrıntılı şekilde inceliyor."
+  },
+  {
+    "id": "news_123",
+    "raw_text": "James Webb Uzay Teleskobu, şimdiye kadar gözlemlenen en uzak hızlı radyo patlamasının kaynağı olan galaksiyi belirledi.",
+    "spoken_text": "Ceyms Veb Uzay Teleskobu, şimdiye kadar gözlemlenen en uzak hızlı radyo patlamasının kaynağı olan galaksiyi belirledi."
+  },
+  {
+    "id": "news_124",
+    "raw_text": "Ay, kendisinden 3 bin 300 kat daha uzakta bulunan Satürn'e yol gösterdikten sonra Ülker yıldız kümesine doğru ilerliyor.",
+    "spoken_text": "Ay, kendisinden üç bin üç yüz kat daha uzakta bulunan Satürn'e yol gösterdikten sonra Ülker yıldız kümesine doğru ilerliyor."
+  },
+  {
+    "id": "news_125",
+    "raw_text": "Yoğun kozmik çevrelerin galaksilerin gaz rezervlerini nasıl tükettiğini ve galaksi evrimini nasıl etkilediğini açıklıyor.",
+    "spoken_text": "Yoğun kozmik çevrelerin galaksilerin gaz rezervlerini nasıl tükettiğini ve galaksi evrimini nasıl etkilediğini açıklıyor."
+  },
+  {
+    "id": "news_126",
+    "raw_text": "Kanada'dan yapılan gözlemde, %20'si aydınlanmış hilal evresindeki Ay'ın Jüpiter'i örtme anı detaylıca kaydetmeyi başardı.",
+    "spoken_text": "Kanada'dan yapılan gözlemde, yüzde yirmi'si aydınlanmış hilal evresindeki Ay'ın Jüpiter'i örtme anı detaylıca kaydetmeyi başardı."
+  },
+  {
+    "id": "news_127",
+    "raw_text": "NASA tarafından 2026 yılında keşfi duyurulan TOI-5893 b, Jüpiter'e yakın kütlesiyle dikkat çeken bir gaz devi ötegezegen.",
+    "spoken_text": "Nasa tarafından iki bin yirmi altı yılında keşfi duyurulan te o i beş bin sekiz yüz doksan üç b, Jüpiter'e yakın kütlesiyle dikkat çeken bir gaz devi ötegezegen."
+  },
+  {
+    "id": "news_128",
+    "raw_text": "NASA, emektar Hubble Uzay Teleskobu'nun yörüngede bakımı ve servisi için ticari sektörün kabiliyetlerini değerlendiriyor.",
+    "spoken_text": "Nasa, emektar Habıl Uzay Teleskobu'nun yörüngede bakımı ve servisi için ticari sektörün kabiliyetlerini değerlendiriyor."
+  },
+  {
+    "id": "news_129",
+    "raw_text": "Ay'ın gezegenleri örtmesi yörünge mekaniğinin görsel kanıtını sunar ve amatör astrofotografçılığın teknik gücünü gösterir.",
+    "spoken_text": "Ay'ın gezegenleri örtmesi yörünge mekaniğinin görsel kanıtını sunar ve amatör astrofotografçılığın teknik gücünü gösterir."
+  },
+  {
+    "id": "news_130",
+    "raw_text": "Güneş Sistemi'mize dışarıdan gelen yıldızlararası kuyruklu yıldız 3I/ATLAS, kimyasal bileşiminde önemli bir ipucu taşıyor.",
+    "spoken_text": "Güneş Sistemi'mize dışarıdan gelen yıldızlararası kuyruklu yıldız üç i Atlas, kimyasal bileşiminde önemli bir ipucu taşıyor."
+  },
+  {
+    "id": "news_131",
+    "raw_text": "NASA'nın Nancy Grace Roman Uzay Teleskobu, bilimsel aygıtlarını hassas şekilde aynı hizaya getirerek önemli bir eşiği aştı.",
+    "spoken_text": "Nasa'nın Nancy Grace Roman Uzay Teleskobu, bilimsel aygıtlarını hassas şekilde aynı hizaya getirerek önemli bir eşiği aştı."
+  },
+  {
+    "id": "news_132",
+    "raw_text": "NASA'nın TESS uydusu tarafından kayda geçirilen TOI-214, ötegezegen avcılarının radarına giren hedefler arasında bulunuyor.",
+    "spoken_text": "Nasa'nın Tess uydusu tarafından kayda geçirilen te o i iki yüz on dört, ötegezegen avcılarının radarına giren hedefler arasında bulunuyor."
+  },
+  {
+    "id": "news_133",
+    "raw_text": "SpaceX, Kasım ayında yapılması planlanan yeni Starship test uçuşunda megaroketin her iki aşamasını da yakalamayı deneyecek.",
+    "spoken_text": "Speys İks, Kasım ayında yapılması planlanan yeni Starşip test uçuşunda megaroketin her iki aşamasını da yakalamayı deneyecek."
+  },
+  {
+    "id": "news_134",
+    "raw_text": "Yeni araştırmalar, küresel yıldız kümelerinde Güneş çevresine kıyasla neden çok daha az çift yıldız bulunduğunu aydınlattı.",
+    "spoken_text": "Yeni araştırmalar, küresel yıldız kümelerinde Güneş çevresine kıyasla neden çok daha az çift yıldız bulunduğunu aydınlattı."
+  },
+  {
+    "id": "news_135",
+    "raw_text": "Yanıltıcı gözlemlerin ayırt edilmesini sağlayarak kara delik tespiti yöntemlerini ve yıldız evrimi modellerini geliştiriyor.",
+    "spoken_text": "Yanıltıcı gözlemlerin ayırt edilmesini sağlayarak kara delik tespiti yöntemlerini ve yıldız evrimi modellerini geliştiriyor."
+  },
+  {
+    "id": "news_136",
+    "raw_text": "161P/Hartley-IRAS kuyruklu yıldızı ve Jüpiter uydularının geçişi, amatör gökbilimciler için önemli gözlem fırsatları sunuyor.",
+    "spoken_text": "161P/Hartley IRAS kuyruklu yıldızı ve Jüpiter uydularının geçişi, amatör gökbilimciler için önemli gözlem fırsatları sunuyor."
+  },
+  {
+    "id": "news_137",
+    "raw_text": "Astronomlar, yıldızının etrafındaki yörüngesini 4,4 günde tamamlayan TOI-5217 A b adlı yeni bir gaz devi ötegezegen keşfetti.",
+    "spoken_text": "Astronomlar, yıldızının etrafındaki yörüngesini dört virgül dört günde tamamlayan te o i beş bin iki yüz on yedi A b adlı yeni bir gaz devi ötegezegen keşfetti."
+  },
+  {
+    "id": "news_138",
+    "raw_text": "Dünya genelinde aynı hafta içinde sekiz ayrı fırlatmanın gerçekleşmesi, küresel yörünge trafiğindeki hızlı artışı gösteriyor.",
+    "spoken_text": "Dünya genelinde aynı hafta içinde sekiz ayrı fırlatmanın gerçekleşmesi, küresel yörünge trafiğindeki hızlı artışı gösteriyor."
+  },
+  {
+    "id": "news_139",
+    "raw_text": "Yapılan ayrıntılı tayf analizleri, bu ölü yıldız kalıntılarının beklenmedik optik ve atmosferik özelliklerini ortaya koyuyor.",
+    "spoken_text": "Yapılan ayrıntılı tayf analizleri, bu ölü yıldız kalıntılarının beklenmedik optik ve atmosferik özelliklerini ortaya koyuyor."
+  },
+  {
+    "id": "news_140",
+    "raw_text": "Şirket, NASA'nın Artemis IV görevi için seçim sürecine odaklanarak insanlı Ay programındaki varlığını güçlendirmeyi amaçlıyor.",
+    "spoken_text": "Şirket, Nasa'nın Artemis IV görevi için seçim sürecine odaklanarak insanlı Ay programındaki varlığını güçlendirmeyi amaçlıyor."
+  },
+  {
+    "id": "news_141",
+    "raw_text": "NASA'nın Artemis II Ay görevi fırlatması, Dünya'nın üst atmosferinde GPS sinyallerini aksatacak büyüklükte bir delik oluşturdu.",
+    "spoken_text": "Nasa'nın Artemis II Ay görevi fırlatması, Dünya'nın üst atmosferinde ci pi es sinyallerini aksatacak büyüklükte bir delik oluşturdu."
+  },
+  {
+    "id": "news_142",
+    "raw_text": "TOI-1355 b, yıldızına son derece yakın konumu ve kısa yörünge dönemiyle aşırı ötegezegen sistemlerini anlamamıza katkı sağlıyor.",
+    "spoken_text": "te o i bin üç yüz elli beş b, yıldızına son derece yakın konumu ve kısa yörünge dönemiyle aşırı ötegezegen sistemlerini anlamamıza katkı sağlıyor."
+  },
+  {
+    "id": "news_143",
+    "raw_text": "NASA'nın gezegen savunma görevi NEO Surveyor'ın güneş siperliğine monte edilen güneş hücreleri mühendisler tarafından incelendi.",
+    "spoken_text": "Nasa'nın gezegen savunma görevi Neo Surveyor'ın güneş siperliğine monte edilen güneş hücreleri mühendisler tarafından incelendi."
+  },
+  {
+    "id": "news_144",
+    "raw_text": "Laboratuvar, Mars helikopterlerinden Ay dronlarına ve yıldızlararası roket sistemlerine uzanan vizyonuyla geleceğe hazırlanıyor.",
+    "spoken_text": "Laboratuvar, Mars helikopterlerinden Ay dronlarına ve yıldızlararası roket sistemlerine uzanan vizyonuyla geleceğe hazırlanıyor."
+  },
+  {
+    "id": "news_145",
+    "raw_text": "NASA'nın, Artemis programı kapsamında Ay üssü inşasında Türkiye ile ortaklığa hazır olduğunu ilk kez bu açıklıkla belirtmesidir.",
+    "spoken_text": "Nasa'nın, Artemis programı kapsamında Ay üssü inşasında Türkiye ile ortaklığa hazır olduğunu ilk kez bu açıklıkla belirtmesidir."
+  },
+  {
+    "id": "news_146",
+    "raw_text": "Kara delik jetlerinin zamanlamasını tahmin etmek, galaksi evrimi ve yıldız oluşum süreçlerinin anlaşılmasına katkı sağlayacaktır.",
+    "spoken_text": "Kara delik jetlerinin zamanlamasını tahmin etmek, galaksi evrimi ve yıldız oluşum süreçlerinin anlaşılmasına katkı sağlayacaktır."
+  },
+  {
+    "id": "news_147",
+    "raw_text": "NASA, 7 Kasım 1996'da Kızıl Gezegen'e yirmi yıl aradan sonra ilk başarılı görevi olan Mars Global Surveyor uzay aracını fırlattı.",
+    "spoken_text": "Nasa, yedi Kasım bin dokuz yüz doksan altı'da Kızıl Gezegen'e yirmi yıl aradan sonra ilk başarılı görevi olan Mars Global Surveyor uzay aracını fırlattı."
+  },
+  {
+    "id": "news_148",
+    "raw_text": "NASA'nın Galileo uzay aracı, 5 Kasım 2002'de Jüpiter'in küçük uydusu Amalthea'nın yakınından geçerek sürpriz bir keşfe imza attı.",
+    "spoken_text": "Nasa'nın Galileo uzay aracı, beş Kasım iki bin iki'de Jüpiter'in küçük uydusu Amalthea'nın yakınından geçerek sürpriz bir keşfe imza attı."
+  },
+  {
+    "id": "news_149",
+    "raw_text": "James Webb Uzay Teleskobu, bir bulutsu içerisindeki yıldız fıskiyelerinin yol açtığı güçlü çalkantıyı ayrıntılı biçimde kaydetti.",
+    "spoken_text": "Ceyms Veb Uzay Teleskobu, bir bulutsu içerisindeki yıldız fıskiyelerinin yol açtığı güçlü çalkantıyı ayrıntılı biçimde kaydetti."
+  },
+  {
+    "id": "news_150",
+    "raw_text": "NASA'nın James Webb Uzay Teleskobu, Carina Bulutsusu içinde yer alan Kedi Başı Bulutsusu'nun orta kızılötesi görüntüsünü paylaştı.",
+    "spoken_text": "Nasa'nın Ceyms Veb Uzay Teleskobu, Carina Bulutsusu içinde yer alan Kedi Başı Bulutsusu'nun orta kızılötesi görüntüsünü paylaştı."
+  },
+  {
+    "id": "news_151",
+    "raw_text": "NASA, Blue Origin ve SpaceX ortaklığıyla 2028 Ay görevleri için iniş araçlarının tasarım ve operasyon süreçlerini hızlandırmıştır.",
+    "spoken_text": "Nasa, Blu Oricin ve Speys İks ortaklığıyla iki bin yirmi sekiz Ay görevleri için iniş araçlarının tasarım ve operasyon süreçlerini hızlandırmıştır."
+  },
+  {
+    "id": "news_152",
+    "raw_text": "Galaksilerdeki kara delik varlığını simülasyonlarla incelemek, evrenin ve gökadaların evrim tarihini daha iyi anlamamızı sağlıyor.",
+    "spoken_text": "Galaksilerdeki kara delik varlığını simülasyonlarla incelemek, evrenin ve gökadaların evrim tarihini daha iyi anlamamızı sağlıyor."
+  },
+  {
+    "id": "news_153",
+    "raw_text": "Süper kütleli kara deliklerin galaksi ölçeğinde yıldız oluşumunu nasıl yavaşlattığını ve galaktik gazı nasıl ısıttığını açıklıyor.",
+    "spoken_text": "Süper kütleli kara deliklerin galaksi ölçeğinde yıldız oluşumunu nasıl yavaşlattığını ve galaktik gazı nasıl ısıttığını açıklıyor."
+  },
+  {
+    "id": "news_154",
+    "raw_text": "Gökbilimciler, ev sahibi galaksinin merkezinden 1.000 parsekten daha uzakta bir yıldızı parçalayan devasa bir kara delik keşfetti.",
+    "spoken_text": "Gökbilimciler, ev sahibi galaksinin merkezinden 1.000 parsekten daha uzakta bir yıldızı parçalayan devasa bir kara delik keşfetti."
+  },
+  {
+    "id": "news_155",
+    "raw_text": "Bu fırlatma, SpaceX'in alçak Dünya yörüngesindeki küresel internet uydu ağını büyütme hedefleri doğrultusunda gerçekleştirilmiştir.",
+    "spoken_text": "Bu fırlatma, Speys İks'in alçak Dünya yörüngesindeki küresel internet uydu ağını büyütme hedefleri doğrultusunda gerçekleştirilmiştir."
+  },
+  {
+    "id": "news_156",
+    "raw_text": "NASA'nın yeni nesil gözlemevi Roman Uzay Teleskobu, her 10 ayda bir Hubble'ın yaklaşık 1000 yılda toplayabileceği veriyi kaydedecek.",
+    "spoken_text": "Nasa'nın yeni nesil gözlemevi Roman Uzay Teleskobu, her on ayda bir Habıl'ın yaklaşık bin yılda toplayabileceği veriyi kaydedecek."
+  },
+  {
+    "id": "news_157",
+    "raw_text": "NASA, Ay'a insanlı inişler için Blue Origin ve SpaceX ile yürüttüğü çalışmalarda tasarımları ve operasyonel konseptleri sadeleştirdi.",
+    "spoken_text": "Nasa, Ay'a insanlı inişler için Blu Oricin ve Speys İks ile yürüttüğü çalışmalarda tasarımları ve operasyonel konseptleri sadeleştirdi."
+  },
+  {
+    "id": "news_158",
+    "raw_text": "James Webb Uzay Teleskobu'nun Ayın Fotoğrafı serisinde, MACS J0454.1-0300 kümesine ait parıldayan altın renkli galaksiler sergilendi.",
+    "spoken_text": "Ceyms Veb Uzay Teleskobu'nun Ayın Fotoğrafı serisinde, MACS J0454.1-üç yüz kümesine ait parıldayan altın renkli galaksiler sergilendi."
+  },
+  {
+    "id": "news_159",
+    "raw_text": "Artemis II görevine ait kapsamlı veriler, insanlığın Ay yörüngesine dönüş hazırlıklarındaki ilerlemeyi doğrudan gözler önüne seriyor.",
+    "spoken_text": "Artemis II görevine ait kapsamlı veriler, insanlığın Ay yörüngesine dönüş hazırlıklarındaki ilerlemeyi doğrudan gözler önüne seriyor."
+  },
+  {
+    "id": "news_160",
+    "raw_text": "JAXA'nın liderliğindeki MMX görevinde önemli bir rol üstlenen NASA, Mars'ın gizemli uydularından Dünya'ya örnek getirmeyi hedefliyor.",
+    "spoken_text": "Caksa'nın liderliğindeki me me iks görevinde önemli bir rol üstlenen Nasa, Mars'ın gizemli uydularından Dünya'ya örnek getirmeyi hedefliyor."
+  },
+  {
+    "id": "news_161",
+    "raw_text": "Mars atmosferindeki gizemli bulut oluşumlarının aydınlatılması, gezegenin hava ve iklim modellerinin yeniden tanımlanmasını sağlıyor.",
+    "spoken_text": "Mars atmosferindeki gizemli bulut oluşumlarının aydınlatılması, gezegenin hava ve iklim modellerinin yeniden tanımlanmasını sağlıyor."
+  },
+  {
+    "id": "news_162",
+    "raw_text": "NASA Başkan Yardımcısı Matt Anderson, Artemis Anlaşmaları'nı imzalayan Türkiye'nin Ay üssü inşasına katkı sağlayabileceğini belirtti.",
+    "spoken_text": "Nasa Başkan Yardımcısı Matt Anderson, Artemis Anlaşmaları'nı imzalayan Türkiye'nin Ay üssü inşasına katkı sağlayabileceğini belirtti."
+  },
+  {
+    "id": "news_163",
+    "raw_text": "Hubble'ın donanımı sorunsuz çalışsa da yörüngesinin alçalması nedeniyle NASA, gözlemevinin ömrünü uzatacak ticari çözümleri inceliyor.",
+    "spoken_text": "Habıl'ın donanımı sorunsuz çalışsa da yörüngesinin alçalması nedeniyle Nasa, gözlemevinin ömrünü uzatacak ticari çözümleri inceliyor."
+  },
+  {
+    "id": "news_164",
+    "raw_text": "Yakın bir yıldız oluşum galaksisinin merkezindeki kütleli yıldızlar, etraflarındaki gazı sürükleyerek devasa bir kabarcık oluşturuyor.",
+    "spoken_text": "Yakın bir yıldız oluşum galaksisinin merkezindeki kütleli yıldızlar, etraflarındaki gazı sürükleyerek devasa bir kabarcık oluşturuyor."
+  },
+  {
+    "id": "news_165",
+    "raw_text": "Düşük radyo frekanslarında elde edilen en hassas haritayla aktif galaksiler ve yıldız oluşum bölgeleri hakkında kapsamlı veri sağlıyor.",
+    "spoken_text": "Düşük radyo frekanslarında elde edilen en hassas haritayla aktif galaksiler ve yıldız oluşum bölgeleri hakkında kapsamlı veri sağlıyor."
+  },
+  {
+    "id": "news_166",
+    "raw_text": "NASA Yörünge Enkazı Program Ofisi (ODPO), enkaz takibinde kullanılan teleskop ve gözlem sistemlerini içeren görsel galerisini paylaştı.",
+    "spoken_text": "Nasa Yörünge Enkazı Program Ofisi (ODPO), enkaz takibinde kullanılan teleskop ve gözlem sistemlerini içeren görsel galerisini paylaştı."
+  },
+  {
+    "id": "news_167",
+    "raw_text": "Kayaç bir ötegezegenin ikinci tutulmasının Hubble tarafından ilk kez tespit edilmesiyle ötegezegen biliminde yeni bir dönem açılmıştır.",
+    "spoken_text": "Kayaç bir ötegezegenin ikinci tutulmasının Habıl tarafından ilk kez tespit edilmesiyle ötegezegen biliminde yeni bir dönem açılmıştır."
+  },
+  {
+    "id": "news_168",
+    "raw_text": "Gezegen ve parlak yıldız kavuşumları, amatör gözlemcilere Güneş Sistemi'nin dinamik hareketlerini çıplak gözle takip etme imkânı sunar.",
+    "spoken_text": "Gezegen ve parlak yıldız kavuşumları, amatör gözlemcilere Güneş Sistemi'nin dinamik hareketlerini çıplak gözle takip etme imkânı sunar."
+  },
+  {
+    "id": "news_169",
+    "raw_text": "NASA'nın Dragonfly döner kanatlı aracı, Satürn'ün en büyük uydusu Titan'ın kum tepeleri üzerinde otonom bir simüle uçuş gerçekleştirdi.",
+    "spoken_text": "Nasa'nın Dregınflay döner kanatlı aracı, Satürn'ün en büyük uydusu Titan'ın kum tepeleri üzerinde otonom bir simüle uçuş gerçekleştirdi."
+  },
+  {
+    "id": "news_170",
+    "raw_text": "Mars'ın uydusuna düzenlenecek yeni görev fırlatılmaya hazırlanırken, ABD seçimlerinin NASA üzerindeki olası etkileri değerlendiriliyor.",
+    "spoken_text": "Mars'ın uydusuna düzenlenecek yeni görev fırlatılmaya hazırlanırken, ABD seçimlerinin Nasa üzerindeki olası etkileri değerlendiriliyor."
+  },
+  {
+    "id": "news_171",
+    "raw_text": "Güneş sistemi dışından gelen bu nesne, kozmik kükürt eksikliği sorununun diğer yıldız sistemlerinde de geçerli olabileceğini gösteriyor.",
+    "spoken_text": "Güneş sistemi dışından gelen bu nesne, kozmik kükürt eksikliği sorununun diğer yıldız sistemlerinde de geçerli olabileceğini gösteriyor."
+  },
+  {
+    "id": "news_172",
+    "raw_text": "Artemis I göreviyle Ay yörüngesine gönderilen Orion uzay aracındaki insan benzeri mankenler, derin uzay radyasyonunu başarıyla kaydetti.",
+    "spoken_text": "Artemis I göreviyle Ay yörüngesine gönderilen Orion uzay aracındaki insan benzeri mankenler, derin uzay radyasyonunu başarıyla kaydetti."
+  },
+  {
+    "id": "news_173",
+    "raw_text": "Yıldız kütleli kara deliklerden beslenen bu cisimlerin, galaksimizdeki en yüksek enerjili parçacıkların kaynağı olabileceği düşünülüyor.",
+    "spoken_text": "Yıldız kütleli kara deliklerden beslenen bu cisimlerin, galaksimizdeki en yüksek enerjili parçacıkların kaynağı olabileceği düşünülüyor."
+  },
+  {
+    "id": "news_174",
+    "raw_text": "SpaceX, devasa Starship roketini yörüngeye ulaştırmak ve ilk kez çift yakalama testini gerçekleştirmek için 13 Kasım tarihini hedefliyor.",
+    "spoken_text": "Speys İks, devasa Starşip roketini yörüngeye ulaştırmak ve ilk kez çift yakalama testini gerçekleştirmek için on üç Kasım tarihini hedefliyor."
+  },
+  {
+    "id": "news_175",
+    "raw_text": "TOI-6649 b, yıldızına oldukça yakın yörüngede yer alan gaz devlerinin fiziksel ve yörüngesel özelliklerini incelemek açısından önem taşır.",
+    "spoken_text": "te o i altı bin altı yüz kırk dokuz b, yıldızına oldukça yakın yörüngede yer alan gaz devlerinin fiziksel ve yörüngesel özelliklerini incelemek açısından önem taşır."
+  },
+  {
+    "id": "news_176",
+    "raw_text": "NASA'nın yeni Ay'a iniş simülatörünü basına açması, gelecekteki Ay görevleri için yürütülen simülasyon çalışmalarını gözler önüne seriyor.",
+    "spoken_text": "Nasa'nın yeni Ay'a iniş simülatörünü basına açması, gelecekteki Ay görevleri için yürütülen simülasyon çalışmalarını gözler önüne seriyor."
+  },
+  {
+    "id": "news_177",
+    "raw_text": "Bu keşif, çoklu yıldız sistemlerindeki kütle çekimsel etkileşimleri ve nötron yıldızlarının evrimini anlamak açısından büyük önem taşıyor.",
+    "spoken_text": "Bu keşif, çoklu yıldız sistemlerindeki kütle çekimsel etkileşimleri ve nötron yıldızlarının evrimini anlamak açısından büyük önem taşıyor."
+  },
+  {
+    "id": "news_178",
+    "raw_text": "NASA, uzay araçlarının Ay ve diğer gezegenlerde güvenli bölgelere otonom olarak inmesini sağlayan SPLICE teknolojisini başarıyla test etti.",
+    "spoken_text": "Nasa, uzay araçlarının Ay ve diğer gezegenlerde güvenli bölgelere otonom olarak inmesini sağlayan SPLICE teknolojisini başarıyla test etti."
+  },
+  {
+    "id": "news_179",
+    "raw_text": "Güneş dışındaki yakın yıldızlarda gözlemlenen kenar kararması etkisi, yıldız atmosferleri hakkındaki anlayışımızı geliştirmeyi vaat ediyor.",
+    "spoken_text": "Güneş dışındaki yakın yıldızlarda gözlemlenen kenar kararması etkisi, yıldız atmosferleri hakkındaki anlayışımızı geliştirmeyi vaat ediyor."
+  },
+  {
+    "id": "news_180",
+    "raw_text": "Yakın bir gezegenin kütleçekimsel etkisiyle yörünge eğikliğinin değişmesi, ötegezegenlerin zamanla neden gözden kaybolabileceğini açıklıyor.",
+    "spoken_text": "Yakın bir gezegenin kütleçekimsel etkisiyle yörünge eğikliğinin değişmesi, ötegezegenlerin zamanla neden gözden kaybolabileceğini açıklıyor."
+  },
+  {
+    "id": "news_181",
+    "raw_text": "Samanyolu Gökadası'ndaki yıldızların neredeyse tamamı belirli bir düzen içinde hareket ederken, sıra dışı bir yıldız bu akışa meydan okuyor.",
+    "spoken_text": "Samanyolu Gökadası'ndaki yıldızların neredeyse tamamı belirli bir düzen içinde hareket ederken, sıra dışı bir yıldız bu akışa meydan okuyor."
+  },
+  {
+    "id": "news_182",
+    "raw_text": "Keşif, Güneş Sistemi dışındaki yıldız sistemlerinde su buzunun Güneş Sistemimizle aynı fiziki ve kimyasal özellikleri taşıdığını kanıtlıyor.",
+    "spoken_text": "Keşif, Güneş Sistemi dışındaki yıldız sistemlerinde su buzunun Güneş Sistemimizle aynı fiziki ve kimyasal özellikleri taşıdığını kanıtlıyor."
+  },
+  {
+    "id": "news_183",
+    "raw_text": "Parlak yıldızların gölgesindeki sönük ötegezegenlerin keşfini kolaylaştırarak gezegen sistemleri araştırmalarında yeni bir dönem başlatıyor.",
+    "spoken_text": "Parlak yıldızların gölgesindeki sönük ötegezegenlerin keşfini kolaylaştırarak gezegen sistemleri araştırmalarında yeni bir dönem başlatıyor."
+  },
+  {
+    "id": "news_184",
+    "raw_text": "Güneş'e yakın beyaz cücelerin tayf verileri, yıldızların son evrelerindeki fiziksel süreçleri ve soğuma mekanizmalarını anlamamızı sağlıyor.",
+    "spoken_text": "Güneş'e yakın beyaz cücelerin tayf verileri, yıldızların son evrelerindeki fiziksel süreçleri ve soğuma mekanizmalarını anlamamızı sağlıyor."
+  },
+  {
+    "id": "news_185",
+    "raw_text": "Gemini 12 görevi, NASA'nın Apollo programı kapsamında Ay'a ulaşabilmesi için gerekli olan teknik altyapıyı ve yörünge deneyimini sağlamıştır.",
+    "spoken_text": "Gemini on iki görevi, Nasa'nın Apollo programı kapsamında Ay'a ulaşabilmesi için gerekli olan teknik altyapıyı ve yörünge deneyimini sağlamıştır."
+  },
+  {
+    "id": "news_186",
+    "raw_text": "SpaceX, Falcon 9 roketiyle 27 adet Starlink uydusunu Kaliforniya'daki Vandenberg Uzay Kuvvetleri Üssü'nden yörüngeye göndermeye hazırlanıyor.",
+    "spoken_text": "Speys İks, Falkon dokuz roketiyle yirmi yedi adet Starlink uydusunu Kaliforniya'daki Vandenberg Uzay Kuvvetleri Üssü'nden yörüngeye göndermeye hazırlanıyor."
+  },
+  {
+    "id": "news_187",
+    "raw_text": "Yıldızına son derece yakın yörüngede dönen TOI-4596 b, kısa periyotlu Neptün benzeri gezegenlerin atmosferik yapısını anlamaya katkı sağlıyor.",
+    "spoken_text": "Yıldızına son derece yakın yörüngede dönen te o i dört bin beş yüz doksan altı b, kısa periyotlu Neptün benzeri gezegenlerin atmosferik yapısını anlamaya katkı sağlıyor."
+  },
+  {
+    "id": "news_188",
+    "raw_text": "Yakın çevremizdeki görünmez kara delikleri bulmak, yıldız evrimi ve gökada dinamikleri hakkındaki modellerimizi doğrudan sınama imkanı sağlar.",
+    "spoken_text": "Yakın çevremizdeki görünmez kara delikleri bulmak, yıldız evrimi ve gökada dinamikleri hakkındaki modellerimizi doğrudan sınama imkanı sağlar."
+  },
+  {
+    "id": "news_189",
+    "raw_text": "Güneş'in H-alfa tayfındaki değişimlerin patlama konumuna göre farklılaşması, uzak yıldızlardaki fırtınaların geometrisini anlamamızı sağlıyor.",
+    "spoken_text": "Güneş'in H alfa tayfındaki değişimlerin patlama konumuna göre farklılaşması, uzak yıldızlardaki fırtınaların geometrisini anlamamızı sağlıyor."
+  },
+  {
+    "id": "news_190",
+    "raw_text": "Rosetta ve Philae görevi, bir kuyruklu yıldızın yörüngesinden ve yüzeyinden doğrudan veri toplayarak Güneş Sistemi'nin kökenine ışık tutmuştur.",
+    "spoken_text": "Rosetta ve Philae görevi, bir kuyruklu yıldızın yörüngesinden ve yüzeyinden doğrudan veri toplayarak Güneş Sistemi'nin kökenine ışık tutmuştur."
+  },
+  {
+    "id": "news_191",
+    "raw_text": "Chandra'nın gözlemleri, sahte süpernova patlamalarının arkasındaki mekanizmanın karadelik veya nötron yıldızı etkileşimi olduğunu ortaya koydu.",
+    "spoken_text": "Çandra'nın gözlemleri, sahte süpernova patlamalarının arkasındaki mekanizmanın karadelik veya nötron yıldızı etkileşimi olduğunu ortaya koydu."
+  },
+  {
+    "id": "news_192",
+    "raw_text": "İnsanlı Ay inişini hedefleyen Artemis III görevinin takvimi ve operasyonel hazırlıkları hakkında doğrudan NASA'dan en güncel bilgileri sunuyor.",
+    "spoken_text": "İnsanlı Ay inişini hedefleyen Artemis III görevinin takvimi ve operasyonel hazırlıkları hakkında doğrudan Nasa'dan en güncel bilgileri sunuyor."
+  },
+  {
+    "id": "news_193",
+    "raw_text": "NASA'nın Artemis programında Ay'a insan taşıyacak sistemlerden Blue Origin Blue Moon Mark 2 için entegrasyon liderliğini Katie Spicer yürütüyor.",
+    "spoken_text": "Nasa'nın Artemis programında Ay'a insan taşıyacak sistemlerden Blu Oricin Blue Moon Mark iki için entegrasyon liderliğini Katie Spicer yürütüyor."
+  },
+  {
+    "id": "news_194",
+    "raw_text": "NASA, tayftaki önemli bir eksikliği kapatacak ve kozmik patlamaları gözlemleyecek yeni bir ultraviyole uzay teleskobu projesini ileriye taşıyor.",
+    "spoken_text": "Nasa, tayftaki önemli bir eksikliği kapatacak ve kozmik patlamaları gözlemleyecek yeni bir ultraviyole uzay teleskobu projesini ileriye taşıyor."
+  },
+  {
+    "id": "news_195",
+    "raw_text": "NASA'nın Artemis III takvimini ve ticari iniş araçlarının planlarını netleştirmesi, Ay'a insanlı dönüş sürecinin yol haritasını somutlaştırıyor.",
+    "spoken_text": "Nasa'nın Artemis III takvimini ve ticari iniş araçlarının planlarını netleştirmesi, Ay'a insanlı dönüş sürecinin yol haritasını somutlaştırıyor."
+  },
+  {
+    "id": "news_196",
+    "raw_text": "Dev gezegenlerin elenmesi, yakın ikili yıldız sistemlerinde Dünya benzeri küçük kayalık gezegenleri aramak için hedef çerçevesini netleştiriyor.",
+    "spoken_text": "Dev gezegenlerin elenmesi, yakın ikili yıldız sistemlerinde Dünya benzeri küçük kayalık gezegenleri aramak için hedef çerçevesini netleştiriyor."
+  },
+  {
+    "id": "news_197",
+    "raw_text": "NASA'nın Güneş'i incelemek üzere tasarladığı altı küçük uydudan oluşan SunRISE görevinin fırlatılışı en erken 2027 yılı ortası olarak planlandı.",
+    "spoken_text": "Nasa'nın Güneş'i incelemek üzere tasarladığı altı küçük uydudan oluşan SunRISE görevinin fırlatılışı en erken iki bin yirmi yedi yılı ortası olarak planlandı."
+  },
+  {
+    "id": "news_198",
+    "raw_text": "NASA liderliği, Artemis programını hızlandırma planlarını güncelleyerek Amerikalı astronotların 2028 yılında Ay yüzeyine iniş yapacağını duyurdu.",
+    "spoken_text": "Nasa liderliği, Artemis programını hızlandırma planlarını güncelleyerek Amerikalı astronotların iki bin yirmi sekiz yılında Ay yüzeyine iniş yapacağını duyurdu."
+  },
+  {
+    "id": "news_199",
+    "raw_text": "Yeni bilgisayar simülasyonları, gezegen yörüngelerinin Güneş kırmızı dev evresine girmeden çok daha önce kararsız hale gelebileceğini gösteriyor.",
+    "spoken_text": "Yeni bilgisayar simülasyonları, gezegen yörüngelerinin Güneş kırmızı dev evresine girmeden çok daha önce kararsız hale gelebileceğini gösteriyor."
+  },
+  {
+    "id": "news_200",
+    "raw_text": "Euclid'in sunduğu yüksek çözünürlüklü veriler, uzak galaksilerdeki yıldız oluşum süreçlerinin ve galaksi evriminin detaylıca incelenmesini sağlar.",
+    "spoken_text": "Öklid'in sunduğu yüksek çözünürlüklü veriler, uzak galaksilerdeki yıldız oluşum süreçlerinin ve galaksi evriminin detaylıca incelenmesini sağlar."
+  },
+  {
+    "id": "news_201",
+    "raw_text": "NASA'nın Curiosity gezgini, Mars'taki Sharp Dağı üzerinde sabah Güneş'inin puslu ışıklarını ve rüzgarla şekillenmiş kaya oluşumlarını görüntüledi.",
+    "spoken_text": "Nasa'nın Küryositi gezgini, Mars'taki Sharp Dağı üzerinde sabah Güneş'inin puslu ışıklarını ve rüzgarla şekillenmiş kaya oluşumlarını görüntüledi."
+  },
+  {
+    "id": "news_202",
+    "raw_text": "NASA'nın SPHEREx teleskobu, yıldızlar gibi oluşan ancak dev gezegenleri andıran çok sayıda sönük kahverengi cüceyi detaylı şekilde haritalandırdı.",
+    "spoken_text": "Nasa'nın Sfereks teleskobu, yıldızlar gibi oluşan ancak dev gezegenleri andıran çok sayıda sönük kahverengi cüceyi detaylı şekilde haritalandırdı."
+  },
+  {
+    "id": "news_203",
+    "raw_text": "Yıldız beşiklerindeki gölgeli yapıların kimyayı nasıl etkilediğini açıklayarak yıldız ve gezegen sistemlerinin oluşum koşullarını aydınlatmaktadır.",
+    "spoken_text": "Yıldız beşiklerindeki gölgeli yapıların kimyayı nasıl etkilediğini açıklayarak yıldız ve gezegen sistemlerinin oluşum koşullarını aydınlatmaktadır."
+  },
+  {
+    "id": "news_204",
+    "raw_text": "Süper kütleli kara deliklerin sadece galaksi merkezlerinde değil, gökadanın dış kısımlarında da aktif olabileceğini kanıtlayan nadir bir gözlemdir.",
+    "spoken_text": "Süper kütleli kara deliklerin sadece galaksi merkezlerinde değil, gökadanın dış kısımlarında da aktif olabileceğini kanıtlayan nadir bir gözlemdir."
+  },
+  {
+    "id": "news_205",
+    "raw_text": "Güneş aktivitesinin atmosferi genleştirerek alçak yörüngedeki uyduları düşürme etkisini ve 22 yıllık önemli bir uzay gözlemevinin sonunu belgeliyor.",
+    "spoken_text": "Güneş aktivitesinin atmosferi genleştirerek alçak yörüngedeki uyduları düşürme etkisini ve yirmi iki yıllık önemli bir uzay gözlemevinin sonunu belgeliyor."
+  },
+  {
+    "id": "news_206",
+    "raw_text": "Neptün Truva asteroitlerinin tespiti, Güneş Sistemi'nin oluşum dönemindeki gezegen hareketlerini ve erken evrimi anlamak açısından büyük önem taşır.",
+    "spoken_text": "Neptün Truva asteroitlerinin tespiti, Güneş Sistemi'nin oluşum dönemindeki gezegen hareketlerini ve erken evrimi anlamak açısından büyük önem taşır."
+  },
+  {
+    "id": "news_207",
+    "raw_text": "Güneş komşuluğundaki yıldız ve alt-yıldız cisimlerin eksiksiz haritalanması, yıldız evrimi ve gezegen sistemlerinin oluşum modellerine ışık tutuyor.",
+    "spoken_text": "Güneş komşuluğundaki yıldız ve alt yıldız cisimlerin eksiksiz haritalanması, yıldız evrimi ve gezegen sistemlerinin oluşum modellerine ışık tutuyor."
+  },
+  {
+    "id": "news_208",
+    "raw_text": "Altı mini uydunun uzayda devasa bir radyo anteni gibi birlikte çalışması, Güneş fırtınalarının oluşumunu anlamak adına devrimsel bir yöntem sunuyor.",
+    "spoken_text": "Altı mini uydunun uzayda devasa bir radyo anteni gibi birlikte çalışması, Güneş fırtınalarının oluşumunu anlamak adına devrimsel bir yöntem sunuyor."
+  },
+  {
+    "id": "news_209",
+    "raw_text": "SpaceX, yaklaşan Starship test uçuşunda hem devasa roketi hem de güçlendirici kademesini yörünge uçuşunun ardından güvenle karaya indirmeyi amaçlıyor.",
+    "spoken_text": "Speys İks, yaklaşan Starşip test uçuşunda hem devasa roketi hem de güçlendirici kademesini yörünge uçuşunun ardından güvenle karaya indirmeyi amaçlıyor."
+  },
+  {
+    "id": "news_210",
+    "raw_text": "Yoğun yıldızlararası toz bulutlarının ardında saklanan bu metal fakiri yapı, galaksimizin bilinen en eski yıldız kümelerinden biri olarak öne çıkıyor.",
+    "spoken_text": "Yoğun yıldızlararası toz bulutlarının ardında saklanan bu metal fakiri yapı, galaksimizin bilinen en eski yıldız kümelerinden biri olarak öne çıkıyor."
+  },
+  {
+    "id": "news_211",
+    "raw_text": "Yoğun nötron yıldızları yerine bir M cücenin kahverengi cüceyi tüketim sürecinin gözlemlenmesi, ikili yıldız evrimi modellerine yeni bir bakış sunuyor.",
+    "spoken_text": "Yoğun nötron yıldızları yerine bir M cücenin kahverengi cüceyi tüketim sürecinin gözlemlenmesi, ikili yıldız evrimi modellerine yeni bir bakış sunuyor."
+  },
+  {
+    "id": "news_212",
+    "raw_text": "NASA'nın Hubble Uzay Teleskobu ile gerçekleştirilen yeni bir inceleme, yakındaki cüce galaksilerde beklenenden çok daha az oksijen bulunduğunu gösterdi.",
+    "spoken_text": "Nasa'nın Habıl Uzay Teleskobu ile gerçekleştirilen yeni bir inceleme, yakındaki cüce galaksilerde beklenenden çok daha az oksijen bulunduğunu gösterdi."
+  },
+  {
+    "id": "news_213",
+    "raw_text": "Gökbilimciler, yıldız oluşumunun karmaşık süreçlerini çözmek için Hubble ve Webb teleskoplarıyla Karina Bulutsusu içindeki Kedi Başı yapısını inceliyor.",
+    "spoken_text": "Gökbilimciler, yıldız oluşumunun karmaşık süreçlerini çözmek için Habıl ve Webb teleskoplarıyla Karina Bulutsusu içindeki Kedi Başı yapısını inceliyor."
+  },
+  {
+    "id": "news_214",
+    "raw_text": "Ölü bir yıldızın etrafındaki hayatta kalan gezegenlerin oluşturduğu bu nadir çift disk, Güneş Sistemi'mizin nihai kaderine dair eşsiz bir model sunuyor.",
+    "spoken_text": "Ölü bir yıldızın etrafındaki hayatta kalan gezegenlerin oluşturduğu bu nadir çift disk, Güneş Sistemi'mizin nihai kaderine dair eşsiz bir model sunuyor."
+  },
+  {
+    "id": "news_215",
+    "raw_text": "Hiç yıldız içermeyen ve 500 bin Güneş kütlesinde hidrojen barındıran bu nesne, karanlık galaksilerin varlığına dair en somut kanıtlardan birini sunuyor.",
+    "spoken_text": "Hiç yıldız içermeyen ve beş yüz bin Güneş kütlesinde hidrojen barındıran bu nesne, karanlık galaksilerin varlığına dair en somut kanıtlardan birini sunuyor."
+  },
+  {
+    "id": "news_216",
+    "raw_text": "NASA'nın nükleer enerjili PROMISE aracını Ay'ın güney kutbuna göndermesi, sürdürülebilir bir Ay üssü altyapısının kurulması açısından kritik bir adımdır.",
+    "spoken_text": "Nasa'nın nükleer enerjili PROMISE aracını Ay'ın güney kutbuna göndermesi, sürdürülebilir bir Ay üssü altyapısının kurulması açısından kritik bir adımdır."
+  },
+  {
+    "id": "news_217",
+    "raw_text": "Radyo görüntüleri, Betelgeuse'in yakın zamanda keşfedilen yoldaş yıldızı Siwarha'nın dev yıldızın atmosferinde bozulmalara neden olduğunu ortaya çıkardı.",
+    "spoken_text": "Radyo görüntüleri, Bitılcus'in yakın zamanda keşfedilen yoldaş yıldızı Siwarha'nın dev yıldızın atmosferinde bozulmalara neden olduğunu ortaya çıkardı."
+  },
+  {
+    "id": "news_218",
+    "raw_text": "NASA'nın Curiosity keşif aracı, Mars sabahının ilk ışıklarının rüzgarla yontulmuş görkemli kayalıkları aydınlattığı büyüleyici yeni bir manzara kaydetti.",
+    "spoken_text": "Nasa'nın Küryositi keşif aracı, Mars sabahının ilk ışıklarının rüzgarla yontulmuş görkemli kayalıkları aydınlattığı büyüleyici yeni bir manzara kaydetti."
+  },
+  {
+    "id": "news_219",
+    "raw_text": "James Webb Uzay Teleskobu'nu kullanan gökbilimciler, yaklaşık 6,5 milyar ışık yılı uzaklıktaki Ejderha galaksisinde 104 büyütülmüş yıldız olayı belirledi.",
+    "spoken_text": "Ceyms Veb Uzay Teleskobu'nu kullanan gökbilimciler, yaklaşık altı virgül beş milyar ışık yılı uzaklıktaki Ejderha galaksisinde yüz dört büyütülmüş yıldız olayı belirledi."
+  },
+  {
+    "id": "news_220",
+    "raw_text": "Araştırma sonuçları, başka yıldız sistemlerindeki su buzunun Güneş Sistemimizdekilerle aynı fiziki özellikleri ve davranışları sergilediğini ortaya koydu.",
+    "spoken_text": "Araştırma sonuçları, başka yıldız sistemlerindeki su buzunun Güneş Sistemimizdekilerle aynı fiziki özellikleri ve davranışları sergilediğini ortaya koydu."
+  },
+  {
+    "id": "news_221",
+    "raw_text": "Gezegenlerin Ay ile gerçekleştirdiği yakınlaşmalar, Güneş Sistemi mekaniğini ve ekliptik düzlemi doğrudan deneyimlemek için eşsiz gözlem fırsatları sunar.",
+    "spoken_text": "Gezegenlerin Ay ile gerçekleştirdiği yakınlaşmalar, Güneş Sistemi mekaniğini ve ekliptik düzlemi doğrudan deneyimlemek için eşsiz gözlem fırsatları sunar."
+  },
+  {
+    "id": "news_222",
+    "raw_text": "NASA'nın Jüpiter yakınlarındaki Truva asteroitlerini incelemekle görevli uzay aracı Lucy, ana hedefine bir yıldan az bir süre kala yolculuğunu sürdürüyor.",
+    "spoken_text": "Nasa'nın Jüpiter yakınlarındaki Truva asteroitlerini incelemekle görevli uzay aracı Lusi, ana hedefine bir yıldan az bir süre kala yolculuğunu sürdürüyor."
+  },
+  {
+    "id": "news_223",
+    "raw_text": "Ötegezegen sistemlerinin iki ana aileye ayrıldığının bulunması, gezegenlerin nasıl oluştuğunu ve evrimleştiğini açıklayan modelleri kökten değiştirebilir.",
+    "spoken_text": "Ötegezegen sistemlerinin iki ana aileye ayrıldığının bulunması, gezegenlerin nasıl oluştuğunu ve evrimleştiğini açıklayan modelleri kökten değiştirebilir."
+  },
+  {
+    "id": "news_224",
+    "raw_text": "NASA, insanlı uzay uçuşlarının yeni döneminde Ay'a dönüş ve Mars görevlerinde yer alacak yeni nesil astronot adayları için resmi başvuru sürecini başlattı.",
+    "spoken_text": "Nasa, insanlı uzay uçuşlarının yeni döneminde Ay'a dönüş ve Mars görevlerinde yer alacak yeni nesil astronot adayları için resmi başvuru sürecini başlattı."
+  },
+  {
+    "id": "news_225",
+    "raw_text": "Mars yüzeyindeki son kırıklar ve bir yörünge aracı tarafından tespit edilen gazlar, gezegenin volkanik olarak aktif olduğuna dair en güçlü kanıtları sundu.",
+    "spoken_text": "Mars yüzeyindeki son kırıklar ve bir yörünge aracı tarafından tespit edilen gazlar, gezegenin volkanik olarak aktif olduğuna dair en güçlü kanıtları sundu."
+  },
+  {
+    "id": "news_226",
+    "raw_text": "SpaceX, Falcon 9 roketi kullanarak California'daki fırlatma kompleksinden gece yarısı 27 adet Starlink uydusunu alçak Dünya yörüngesine başarıyla fırlattı.",
+    "spoken_text": "Speys İks, Falkon dokuz roketi kullanarak California'daki fırlatma kompleksinden gece yarısı yirmi yedi adet Starlink uydusunu alçak Dünya yörüngesine başarıyla fırlattı."
+  },
+  {
+    "id": "news_227",
+    "raw_text": "Japonya Havacılık ve Uzay Araştırma Ajansı (JAXA), Mars'ın uydularını detaylı bir şekilde incelemek üzere yeni bir gezegen sondası fırlatmaya hazırlanıyor.",
+    "spoken_text": "Japonya Havacılık ve Uzay Araştırma Ajansı (Caksa), Mars'ın uydularını detaylı bir şekilde incelemek üzere yeni bir gezegen sondası fırlatmaya hazırlanıyor."
+  },
+  {
+    "id": "news_228",
+    "raw_text": "Gezegen, yıldızı etrafındaki yörüngesini 1,8 yılda tamamlıyor.",
+    "spoken_text": "Gezegen, yıldızı etrafındaki yörüngesini bir virgül sekiz yılda tamamlıyor."
+  },
+  {
+    "id": "news_229",
+    "raw_text": "Gezegen, yıldızı etrafındaki yörüngesini 1,5 yılda tamamlıyor.",
+    "spoken_text": "Gezegen, yıldızı etrafındaki yörüngesini bir virgül beş yılda tamamlıyor."
+  },
+  {
+    "id": "news_230",
+    "raw_text": "NASA'nın Mars keşif aracı Perseverance, Kızıl Gezegen'deki 2006.",
+    "spoken_text": "Nasa'nın Mars keşif aracı Pörsivirıns, Kızıl Gezegen'deki iki bin altı."
+  },
+  {
+    "id": "news_231",
+    "raw_text": "NASA ise yaklaşan Artemis Ay görevlerinin güncel durumunu paylaştı.",
+    "spoken_text": "Nasa ise yaklaşan Artemis Ay görevlerinin güncel durumunu paylaştı."
+  },
+  {
+    "id": "news_232",
+    "raw_text": "Yıldızına oldukça yakın olan gezegen yörüngesini 3,3 günde tamamlıyor.",
+    "spoken_text": "Yıldızına oldukça yakın olan gezegen yörüngesini üç virgül üç günde tamamlıyor."
+  },
+  {
+    "id": "news_233",
+    "raw_text": "Güneşin korkunç ısısı, herhangi bir gezegenin Güneşe çarpmasını engeller.",
+    "spoken_text": "Güneşin korkunç ısısı, herhangi bir gezegenin Güneşe çarpmasını engeller."
+  },
+  {
+    "id": "news_234",
+    "raw_text": "SpaceX, 27 adet Starlink V2 Mini Optimize edilmiş uyduyu daha yörüngeye taşıyarak küresel uzaydan internet takımyıldızının kapasitesini ve hızını artırıyor.",
+    "spoken_text": "Speys İks, yirmi yedi adet Starlink V2 Mini Optimize edilmiş uyduyu daha yörüngeye taşıyarak küresel uzaydan internet takımyıldızının kapasitesini ve hızını artırıyor."
+  },
+  {
+    "id": "news_235",
+    "raw_text": "Betelgeuse'un bir yoldaş yıldıza sahip olması ve yumurta biçimini alması, dev yıldızların parlaklık dalgalanmalarını ve süpernova öncesi evrelerini açıklar.",
+    "spoken_text": "Bitılcus'un bir yoldaş yıldıza sahip olması ve yumurta biçimini alması, dev yıldızların parlaklık dalgalanmalarını ve süpernova öncesi evrelerini açıklar."
+  },
+  {
+    "id": "news_236",
+    "raw_text": "Cassini-Huygens, Satürn sistemi ve uydularının jeolojik ile kimyasal yapısını ortaya koyarak dış Güneş Sistemi keşiflerinde yeni bir standart belirlemiştir.",
+    "spoken_text": "Kasini Huygens, Satürn sistemi ve uydularının jeolojik ile kimyasal yapısını ortaya koyarak dış Güneş Sistemi keşiflerinde yeni bir standart belirlemiştir."
+  },
+  {
+    "id": "news_237",
+    "raw_text": "Bu keşif, en parlak yıldızları ve karanlık maddenin yapısını incelemek için Ejderha galaksisindeki rekor sayıda büyütülmüş yıldız olayını ortaya koymaktadır.",
+    "spoken_text": "Bu keşif, en parlak yıldızları ve karanlık maddenin yapısını incelemek için Ejderha galaksisindeki rekor sayıda büyütülmüş yıldız olayını ortaya koymaktadır."
+  },
+  {
+    "id": "news_238",
+    "raw_text": "Galaksi kümelerinin hızlı radyo patlamalarını barındırma veya büyütme rolünün araştırılması, gizemli kozmik sinyallerin kaynağını anlamamıza yardımcı oluyor.",
+    "spoken_text": "Galaksi kümelerinin hızlı radyo patlamalarını barındırma veya büyütme rolünün araştırılması, gizemli kozmik sinyallerin kaynağını anlamamıza yardımcı oluyor."
+  },
+  {
+    "id": "news_239",
+    "raw_text": "Geliştirilen model, James Webb Uzay Teleskobu'nun yıldız oluşum bölgelerinden aldığı kızılötesi verilerin kimyasal açıdan doğru yorumlanmasını sağlayacaktır.",
+    "spoken_text": "Geliştirilen model, Ceyms Veb Uzay Teleskobu'nun yıldız oluşum bölgelerinden aldığı kızılötesi verilerin kimyasal açıdan doğru yorumlanmasını sağlayacaktır."
+  },
+  {
+    "id": "news_240",
+    "raw_text": "Voyager 1 ve 2'nin 175 yılda bir denk gelen gezegen dizilimini kütleçekim yardımlarıyla kullanarak dış Güneş Sistemi'ni aydınlatan tarihi turunu hatırlatıyor.",
+    "spoken_text": "Voyıcır bir ve iki'nin yüz yetmiş beş yılda bir denk gelen gezegen dizilimini kütleçekim yardımlarıyla kullanarak dış Güneş Sistemi'ni aydınlatan tarihi turunu hatırlatıyor."
+  },
+  {
+    "id": "news_241",
+    "raw_text": "SpaceX'in Crew-12 astronotları, yörüngeden Dünya'yı izlemenin derin psikolojik etkisini paylaşarak gezegenimizin engin boşluktaki kırılganlığına dikkat çekti.",
+    "spoken_text": "Speys İks'in Crew on iki astronotları, yörüngeden Dünya'yı izlemenin derin psikolojik etkisini paylaşarak gezegenimizin engin boşluktaki kırılganlığına dikkat çekti."
+  },
+  {
+    "id": "news_242",
+    "raw_text": "Yörüngedeki uydu sayısının 15.000'i aşması ve milyonlarcasının planlanması, teleskop gözlemleri ve GPS altyapısı için ciddi gürültü paraziti riski oluşturuyor.",
+    "spoken_text": "Yörüngedeki uydu sayısının 15.000'i aşması ve milyonlarcasının planlanması, teleskop gözlemleri ve ci pi es altyapısı için ciddi gürültü paraziti riski oluşturuyor."
+  },
+  {
+    "id": "news_243",
+    "raw_text": "NASA'nın yarım asır sonra Ay çevresine gerçekleştireceği ilk insanlı görev olan Artemis II'nin komutanı Reid Wiseman, aktif astronotluk görevinden emekli oldu.",
+    "spoken_text": "Nasa'nın yarım asır sonra Ay çevresine gerçekleştireceği ilk insanlı görev olan Artemis II'nin komutanı Reid Wiseman, aktif astronotluk görevinden emekli oldu."
+  },
+  {
+    "id": "news_244",
+    "raw_text": "Artemis III roket iticisi segmentlerinin birleştirilmesi, NASA'nın insanlı Ay inişi misyonuna yönelik donanım hazırlıklarında kritik bir aşamayı temsil ediyor.",
+    "spoken_text": "Artemis III roket iticisi segmentlerinin birleştirilmesi, Nasa'nın insanlı Ay inişi misyonuna yönelik donanım hazırlıklarında kritik bir aşamayı temsil ediyor."
+  },
+  {
+    "id": "news_245",
+    "raw_text": "Ay'ın Regulus yıldızına 0,8 derece kadar yaklaşması ve bazı bölgelerde yaşanacak yıldız örtülmesi, gök mekaniğini izlemek açısından önemli bir gökyüzü olayıdır.",
+    "spoken_text": "Ay'ın Regulus yıldızına sıfır virgül sekiz derece kadar yaklaşması ve bazı bölgelerde yaşanacak yıldız örtülmesi, gök mekaniğini izlemek açısından önemli bir gökyüzü olayıdır."
+  },
+  {
+    "id": "news_246",
+    "raw_text": "Yalnızca 16 ışık yılı mesafedeki 70 Oph AB ikili yıldız sisteminde, Dünya boyutlarında bir gezegenin kararlı bir yörüngede varlığını sürdürebileceği belirlendi.",
+    "spoken_text": "Yalnızca on altı ışık yılı mesafedeki yetmiş Oph AB ikili yıldız sisteminde, Dünya boyutlarında bir gezegenin kararlı bir yörüngede varlığını sürdürebileceği belirlendi."
+  },
+  {
+    "id": "news_247",
+    "raw_text": "Hubble Uzay Teleskobu ile yapılan yeni gözlemler, yıldızlararası kuyruklu yıldız 3I/ATLAS'ın komasında kükürt miktarının beklenenden düşük olduğunu ortaya koydu.",
+    "spoken_text": "Habıl Uzay Teleskobu ile yapılan yeni gözlemler, yıldızlararası kuyruklu yıldız üç i Atlas'ın komasında kükürt miktarının beklenenden düşük olduğunu ortaya koydu."
+  },
+  {
+    "id": "news_248",
+    "raw_text": "Gökbilimciler, Güneş'in yakın çevresindeki yıldız kümelerini, yıldız birliklerini ve alt-yıldız nesnelerini kapsayan yeni ve ayrıntılı bir veri tabanı hazırladı.",
+    "spoken_text": "Gökbilimciler, Güneş'in yakın çevresindeki yıldız kümelerini, yıldız birliklerini ve alt yıldız nesnelerini kapsayan yeni ve ayrıntılı bir veri tabanı hazırladı."
+  },
+  {
+    "id": "news_249",
+    "raw_text": "NASA, uzay araçlarının yakıt harcamadan gezegen atmosferlerini kullanarak yörüngeye girmesini amaçlayan atmosferik frenleme teknolojisi için Inversion ile anlaştı.",
+    "spoken_text": "Nasa, uzay araçlarının yakıt harcamadan gezegen atmosferlerini kullanarak yörüngeye girmesini amaçlayan atmosferik frenleme teknolojisi için Inversion ile anlaştı."
+  },
+  {
+    "id": "news_250",
+    "raw_text": "Gezegen yörüngelerinin Güneş'in ölümünden çok daha önce kararsızlaşabileceğini göstererek sistemimizin nihai kaderine dair kabul gören zaman ölçeğini değiştiriyor.",
+    "spoken_text": "Gezegen yörüngelerinin Güneş'in ölümünden çok daha önce kararsızlaşabileceğini göstererek sistemimizin nihai kaderine dair kabul gören zaman ölçeğini değiştiriyor."
+  }
+]

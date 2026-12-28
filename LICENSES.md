@@ -22,6 +22,18 @@ Bu projedeki her bileşen kendi lisansına tabidir. Eğitim öncesi ve model yay
   3. **Kapalı ağırlık veya yalnızca API üzerinden kapalı model sunumu yasaktır.**
   - Yalnızca kapalı/özel model üretmek istersen Notebook 01 içinde `USE_AUDIOBOOKS = False` yapıp sadece MIT lisanslı `KaanAydinli/tsc-tr-filtered-94h-clean` kullanabilirsin.
 
+### C) `cloud0day3/antalia-voice-corpus`
+- **Lisans:** **CC-BY 4.0** (kapısız).
+- **Kapsam:** ~5 saat / 1.073 klip, 24 kHz stüdyo kalitesinde kadın sesi; ticari kullanım serbesttir, model ve yayında atıf zorunludur.
+
+### D) `cloud0day3/alania-synthetic-speech-tr` (`cc-by` ve `voices` alt kümeleri)
+- **Lisans:** **CC-BY 4.0** (kapısız, 48 kHz); ticari kullanım serbesttir, model ve yayında atıf zorunludur.
+- **Kritik Uyarı:** Aynı depodaki `cc-by-sa` alt kümesi ShareAlike lisans çatışması nedeniyle **KESİNLİKLE KULLANILMAZ**. Yalnızca `cc-by` ve `voices` alt kümeleri kullanılır.
+
+### E) `freyavoice/freya-tr-eval`
+- **Lisans:** **CC-BY 4.0** (kapısız).
+- **Kapsam:** 495 Türkçe değerlendirme cümlesi; kıyaslama ve doğrulama amaçlıdır, atıf gerektirir.
+
 ## 3. Taban Modeller ve Warmstart Checkpoint'leri
 
 - **`OHF-Voice/piper1-gpl`:** Motor **GPL-3.0-or-later**.
