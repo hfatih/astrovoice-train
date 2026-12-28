@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.wav
+*.mp3
+*.flac
+*.ckpt
+*.onnx
+*.onnx.json
+cu_ledger.json
+runs/
+outputs/
+work/
+curation/
+astronomy_boost_slice/
+mined_terms_report.json
