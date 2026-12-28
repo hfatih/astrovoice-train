@@ -278,17 +278,43 @@ def main() -> None:
     guard.start()
 
     t_start = time.perf_counter()
-    print("[1/5] Downloading Antalia & TSC94 Parquet shards in parallel...")
+    print("[1/5] Downloading Antalia metadata/WAVs & TSC94 Parquet shards in parallel...")
     ant_raw = args.raw_cache / "antalia"
     tsc_raw = args.raw_cache / "tsc94"
-    snapshot_download(ANTALIA_REPO, repo_type="dataset", allow_patterns=["*.parquet", "**/*.parquet"], local_dir=str(ant_raw), max_workers=8)
+    ant_raw.mkdir(parents=True, exist_ok=True)
+    ant_meta_path = Path(hf_hub_download(ANTALIA_REPO, "metadata.jsonl", repo_type="dataset", local_dir=str(ant_raw)))
+    ant_p1, ant_p2 = [], []
+    for line in ant_meta_path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        d = float(r.get("duration_seconds") or 0.0)
+        qa = str(r.get("audio_qa_status") or "")
+        if 1.5 <= d <= 15.0 and qa == "passed":
+            ant_p1.append((0 if qa == "passed" else 1, d, r))
+        elif 1.5 <= d <= 18.0:
+            ant_p2.append((0 if qa == "passed" else 1, d, r))
+    ant_p2.sort(key=lambda x: (x[0], x[1]))
+    ant_selected_rows: list[dict] = []
+    ant_sel_sec = 0.0
+    for _, d, r in ant_p1 + ant_p2:
+        ant_selected_rows.append(r)
+        ant_sel_sec += d
+        if ant_sel_sec >= args.target_sec * 1.2:
+            break
+    snapshot_download(
+        ANTALIA_REPO,
+        repo_type="dataset",
+        allow_patterns=[r["file_name"] for r in ant_selected_rows],
+        local_dir=str(ant_raw),
+        max_workers=8,
+    )
     snapshot_download(TSC94_REPO, repo_type="dataset", allow_patterns=["*.parquet", "**/*.parquet"], local_dir=str(tsc_raw), max_workers=8)
     guard.checkpoint("parquet_downloaded")
 
-    ant_files = sorted(ant_raw.rglob("*.parquet"))
     tsc_files = sorted(tsc_raw.rglob("*.parquet"))
-    assert ant_files and tsc_files, f"Missing parquet shards: ant={len(ant_files)}, tsc={len(tsc_files)}"
-    print(f"Downloaded shards: antalia={len(ant_files)}, tsc94={len(tsc_files)} ({time.perf_counter() - t_start:.1f}s)")
+    assert ant_selected_rows and tsc_files, f"Missing data: ant={len(ant_selected_rows)}, tsc={len(tsc_files)}"
+    print(f"Downloaded: antalia_wavs={len(ant_selected_rows)} ({ant_sel_sec/60:.1f}m), tsc94_shards={len(tsc_files)} ({time.perf_counter() - t_start:.1f}s)")
 
     # 2) Full TSC94 speaker count scan (metadata only)
     print("[2/5] Scanning all TSC94 shards for speaker clip counts...")
@@ -420,43 +446,20 @@ def main() -> None:
                 sample_wavs[safe].append((res["rel_wav"], res["norm_txt"]))
 
     with ProcessPoolExecutor(max_workers=args.workers, initializer=_worker_init, initargs=(str(DEFAULT_DICT),)) as pool:
-        # 4A) Antalia export (passed <=15s first, then 15..18s or review if needed to hit target_sec)
-        ant_cands_p1, ant_cands_p2 = [], []
+        # 4A) Antalia export (selected passed <=15s + <=18s fallback WAVs)
         ant_safe = _safe_name(ant_f1["speaker_id"])
-        for pf in ant_files:
-            tbl = pq.read_table(pf, columns=["audio", "normalized_transcript", "transcript", "duration_seconds", "audio_qa_status"])
-            aud_col = tbl["audio"]
-            ntxt = tbl["normalized_transcript"].to_pylist()
-            otxt = tbl["transcript"].to_pylist()
-            durs = tbl["duration_seconds"].to_pylist()
-            qas = tbl["audio_qa_status"].to_pylist()
-            for i in range(tbl.num_rows):
-                d = float(durs[i] or 0.0)
-                txt = str(ntxt[i] or otxt[i] or "").strip()
-                qa = str(qas[i] or "")
-                if 1.5 <= d <= 15.0 and qa == "passed":
-                    ant_cands_p1.append((aud_col[i].as_py(), txt, 15.0))
-                elif 1.5 <= d <= 18.0:
-                    ant_cands_p2.append((aud_col[i].as_py(), txt, 18.0))
         ant_tasks = []
-        for aud_p, txt_p, mdur in ant_cands_p1 + ant_cands_p2:
-            if len(ant_tasks) * 9.0 >= args.target_sec * 1.45:
-                break
+        for r in ant_selected_rows:
+            d = float(r.get("duration_seconds") or 0.0)
+            txt = str(r.get("normalized_transcript") or r.get("transcript") or "").strip()
+            mdur = 15.0 if d <= 15.0 else 18.0
+            wav_p = ant_raw / r["file_name"]
             utt_counter += 1
-            ant_tasks.append((aud_p, txt_p, ant_safe, utt_counter, mdur, str(full_dir), True, str(pilot_dir), str(qwen_dir)))
-        process_batch(ant_tasks, pool)
-
-        # If Antalia < target_sec due to >15s clips, continue second slice
-        if dur_by_safe[ant_safe] < args.target_sec and len(ant_cands_p1 + ant_cands_p2) > len(ant_tasks):
-            extra = []
-            for aud_p, txt_p, mdur in (ant_cands_p1 + ant_cands_p2)[len(ant_tasks):]:
-                utt_counter += 1
-                extra.append((aud_p, txt_p, ant_safe, utt_counter, mdur, str(full_dir), True, str(pilot_dir), str(qwen_dir)))
-            # Cap check in chunks of 40
-            for off in range(0, len(extra), 40):
-                if dur_by_safe[ant_safe] >= args.target_sec:
-                    break
-                process_batch(extra[off : off + 40], pool)
+            ant_tasks.append(({"path": str(wav_p)}, txt, ant_safe, utt_counter, mdur, str(full_dir), True, str(pilot_dir), str(qwen_dir)))
+        for off in range(0, len(ant_tasks), 40):
+            if dur_by_safe[ant_safe] >= args.target_sec:
+                break
+            process_batch(ant_tasks[off : off + 40], pool)
 
         # 4B) TSC94 export shard-by-shard
         tsc_wanted_raw = {c["raw_spk"]: c["speaker_id"] for c in sel_f_meta + sel_m_meta if c["source"] == "tsc94"}
