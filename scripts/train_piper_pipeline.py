@@ -160,13 +160,65 @@ def _find_best_mos_ckpt(run_dir: Path) -> Path | None:
     return best[2] if best else None
 
 
-def _run_piper_cmd(cmd: list[str], guard: BudgetGuard, tick_sec: int = 120, note_prefix: str = "piper") -> int:
+def _sync_ckpts_to_drive(
+    local_run_dir: Path,
+    drive_run_dir: Path,
+    config_out: Path,
+    smoke_only: bool,
+) -> tuple[Path | None, Path | None]:
+    """Atomically sync newest last.ckpt, config, and best val_mos ckpt from NVMe to Drive."""
+    drive_run_dir.mkdir(parents=True, exist_ok=True)
+    if config_out.exists():
+        tmp_cfg = drive_run_dir / f"{config_out.name}.tmp"
+        shutil.copy2(config_out, tmp_cfg)
+        os.replace(tmp_cfg, drive_run_dir / config_out.name)
+
+    ckpts = sorted(local_run_dir.rglob("last.ckpt"), key=lambda p: p.stat().st_mtime, reverse=True)
+    if not ckpts:
+        ckpts = sorted(local_run_dir.rglob("*last.ckpt"), key=lambda p: p.stat().st_mtime, reverse=True)
+    drive_last: Path | None = None
+    if ckpts:
+        src_last = ckpts[0]
+        dst_last = drive_run_dir / "last.ckpt"
+        tmp_last = drive_run_dir / "last.ckpt.tmp"
+        shutil.copy2(src_last, tmp_last)
+        os.replace(tmp_last, dst_last)
+        drive_last = dst_last
+
+    best_drive: Path | None = None
+    best_mos = _find_best_mos_ckpt(local_run_dir)
+    if best_mos and not smoke_only:
+        dst_best = drive_run_dir / best_mos.name
+        if not (dst_best.exists() and dst_best.stat().st_size == best_mos.stat().st_size):
+            tmp_best = drive_run_dir / f"{best_mos.name}.tmp"
+            shutil.copy2(best_mos, tmp_best)
+            os.replace(tmp_best, dst_best)
+        best_drive = dst_best
+    return drive_last, best_drive
+
+
+def _run_piper_cmd(
+    cmd: list[str],
+    guard: BudgetGuard,
+    tick_sec: int = 120,
+    note_prefix: str = "piper",
+    sync_fn: Any = None,
+    sync_every_ticks: int = 7,
+) -> int:
     print("Komut:", " ".join(cmd))
     proc = subprocess.Popen(cmd)
+    tick_count = 0
     try:
         while proc.poll() is None:
             time.sleep(tick_sec)
             tick = guard.checkpoint(f"{note_prefix}_tick")
+            tick_count += 1
+            if sync_fn is not None and sync_every_ticks > 0 and tick_count % sync_every_ticks == 0 and not tick["should_stop"]:
+                try:
+                    sync_fn()
+                    print("Synced checkpoints to Drive")
+                except Exception as exc:
+                    print("WARN periodic Drive sync failed:", exc)
             if tick["should_stop"]:
                 print("BudgetGuard limiti -> temiz checkpoint icin SIGINT gonderiliyor...")
                 proc.send_signal(signal.SIGINT)
@@ -274,6 +326,7 @@ def main() -> None:
         "--trainer.default_root_dir", str(local_run_dir),
     ]
 
+    sync_fn = None if args.smoke_only else (lambda: _sync_ckpts_to_drive(local_run_dir, drive_run_dir, config_out, False))
     actual_mode = args.warmstart_mode
     if existing_ckpts:
         # Validate existing config speaker count before resuming!
@@ -282,18 +335,18 @@ def main() -> None:
             prev_spks = prev_cfg.get("num_speakers") or len(prev_cfg.get("speaker_id_map") or {})
             assert int(prev_spks) == expected_spks, f"Eski checkpoint konusmaci sayisi uyumsuz: {prev_spks} != {expected_spks}"
         actual_mode = f"resume_from:{existing_ckpts[0].name}"
-        rc = _run_piper_cmd(cmd_base + ["--ckpt_path", str(existing_ckpts[0])], guard, note_prefix=args.stage)
+        rc = _run_piper_cmd(cmd_base + ["--ckpt_path", str(existing_ckpts[0])], guard, note_prefix=args.stage, sync_fn=sync_fn)
     elif args.warmstart_mode == "scratch":
         actual_mode = "scratch_random_init"
-        rc = _run_piper_cmd(cmd_base, guard, note_prefix=args.stage)
+        rc = _run_piper_cmd(cmd_base, guard, note_prefix=args.stage, sync_fn=sync_fn)
     else:
         actual_mode = "warmstart_libritts_r_cc_by"
-        rc = _run_piper_cmd(cmd_base + ["--model.warmstart_ckpt", str(warmstart_ckpt)], guard, note_prefix=args.stage)
+        rc = _run_piper_cmd(cmd_base + ["--model.warmstart_ckpt", str(warmstart_ckpt)], guard, note_prefix=args.stage, sync_fn=sync_fn)
         if rc != 0 and not list(local_run_dir.rglob("last.ckpt")) and not guard.should_stop():
             if args.allow_vocoder_fallback:
                 print("Tam warmstart yuklenemedi -> acik vocoder_warmstart_ckpt yedegine geciliyor...")
                 actual_mode = "warmstart_vocoder_only_fallback"
-                rc = _run_piper_cmd(cmd_base + ["--model.vocoder_warmstart_ckpt", str(warmstart_ckpt)], guard, note_prefix=args.stage)
+                rc = _run_piper_cmd(cmd_base + ["--model.vocoder_warmstart_ckpt", str(warmstart_ckpt)], guard, note_prefix=args.stage, sync_fn=sync_fn)
             else:
                 raise RuntimeError(f"Piper warmstart egitimi basarisiz oldu (rc={rc}). Detay icin ciktiya bakin.")
 
@@ -314,19 +367,11 @@ def main() -> None:
         last_ckpt = ckpts[0]
         resume_verified = True
 
-    # Sync final last.ckpt, config, and best val_mos checkpoint to persistent Drive
-    drive_last_ckpt = drive_run_dir / "last.ckpt"
-    shutil.copy2(last_ckpt, drive_last_ckpt)
-    if config_out.exists():
-        shutil.copy2(config_out, drive_run_dir / config_out.name)
+    # Sync final last.ckpt, config, and best val_mos checkpoint atomically to persistent Drive
+    drive_last_ckpt, best_mos_drive = _sync_ckpts_to_drive(local_run_dir, drive_run_dir, config_out, args.smoke_only)
+    assert drive_last_ckpt is not None, f"Drive senkronu sonrasi last.ckpt bulunamadi ({drive_run_dir})!"
     best_mos_ckpt = _find_best_mos_ckpt(local_run_dir)
-    best_mos_drive: Path | None = None
-    if best_mos_ckpt and not args.smoke_only:
-        best_mos_drive = drive_run_dir / best_mos_ckpt.name
-        shutil.copy2(best_mos_ckpt, best_mos_drive)
-        export_ckpt = best_mos_ckpt
-    else:
-        export_ckpt = last_ckpt
+    export_ckpt = best_mos_ckpt if (best_mos_ckpt and not args.smoke_only) else last_ckpt
 
     # Export ONNX & verify in clean inference
     export_dir = storage_root / "exports" / run_tag
