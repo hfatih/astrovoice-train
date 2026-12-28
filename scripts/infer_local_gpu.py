@@ -43,12 +43,14 @@ def synthesize(
         else:
             model = PeftModel.from_pretrained(model, str(lora_adapter))
 
-    wavs, sr = model.generate_voice_clone(
-        text=spoken,
-        language="Auto",
-        ref_audio=str(ref_audio),
-        ref_text=ref_text,
-    )
+    import inspect
+    kw: dict = {"text": spoken, "language": "Auto", "ref_audio": str(ref_audio), "ref_text": ref_text}
+    sig_params = inspect.signature(model.generate_voice_clone).parameters
+    if "x_vector_only_mode" in sig_params:
+        kw["x_vector_only_mode"] = True
+    if "non_streaming_mode" in sig_params:
+        kw["non_streaming_mode"] = True
+    wavs, sr = model.generate_voice_clone(**kw)
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     sf.write(str(out_wav), wavs[0], sr)
     return out_wav

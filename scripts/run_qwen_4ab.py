@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import argparse
 import gc
+import inspect
 import json
+import shutil
 import sys
 import time
 from collections import Counter
@@ -50,10 +52,25 @@ def _load_qwen_model(model_id: str):
         return Qwen3TTSModel.from_pretrained(model_id, device_map=device, dtype=dtype)
 
 
+def _card_kwargs(fn: Any, include_xvec: bool = True, include_non_stream: bool = True) -> dict[str, Any]:
+    """Qwen model karti bayraklarini kurulu API imzasi destekliyorsa ekler."""
+    try:
+        params = inspect.signature(fn).parameters
+    except (TypeError, ValueError):
+        return {}
+    kw: dict[str, Any] = {}
+    if include_xvec and "x_vector_only_mode" in params:
+        kw["x_vector_only_mode"] = True
+    if include_non_stream and "non_streaming_mode" in params:
+        kw["non_streaming_mode"] = True
+    return kw
+
+
 def _build_voice_prompt(model: Any, ref_wav: Path, ref_txt: str) -> Any | None:
     if hasattr(model, "create_voice_clone_prompt"):
         try:
-            return model.create_voice_clone_prompt(ref_audio=str(ref_wav), ref_text=ref_txt)
+            ckw = _card_kwargs(model.create_voice_clone_prompt, include_xvec=True, include_non_stream=False)
+            return model.create_voice_clone_prompt(ref_audio=str(ref_wav), ref_text=ref_txt, **ckw)
         except Exception as exc:
             print(f"WARN create_voice_clone_prompt fallback ({ref_wav.name}): {type(exc).__name__}: {exc}")
     return None
@@ -69,13 +86,16 @@ def _to_mono_f32(wav: Any) -> np.ndarray:
 def _synth_one(model: Any, spoken: str, ref_wav: Path, ref_txt: str, prompt: Any | None) -> tuple[np.ndarray, int]:
     wavs = None
     sr = None
+    g_fn = model.generate_voice_clone
+    ns_kw = _card_kwargs(g_fn, include_xvec=False, include_non_stream=True)
+    full_kw = _card_kwargs(g_fn, include_xvec=True, include_non_stream=True)
     if prompt is not None:
         try:
-            wavs, sr = model.generate_voice_clone(text=spoken, language="Auto", voice_clone_prompt=prompt)
+            wavs, sr = g_fn(text=spoken, language="Auto", voice_clone_prompt=prompt, **ns_kw)
         except Exception:
             wavs = None
     if wavs is None:
-        wavs, sr = model.generate_voice_clone(text=spoken, language="Auto", ref_audio=str(ref_wav), ref_text=ref_txt)
+        wavs, sr = g_fn(text=spoken, language="Auto", ref_audio=str(ref_wav), ref_text=ref_txt, **full_kw)
     return _to_mono_f32(wavs[0]), int(sr)
 
 
@@ -113,12 +133,15 @@ def _synth_batch(
             continue
 
         langs = ["Auto"] * len(chunk)
+        g_fn = model.generate_voice_clone
+        ns_kw = _card_kwargs(g_fn, include_xvec=False, include_non_stream=True)
+        full_kw = _card_kwargs(g_fn, include_xvec=True, include_non_stream=True)
         attempts: list[dict[str, Any]] = []
         if prompt is not None:
             p_list = (prompt * len(chunk)) if (isinstance(prompt, list) and len(prompt) == 1) else ([prompt] * len(chunk))
-            attempts.append({"text": chunk, "language": langs, "voice_clone_prompt": p_list})
-            attempts.append({"text": chunk, "language": langs, "voice_clone_prompt": prompt})
-        attempts.append({"text": chunk, "language": langs, "ref_audio": [str(ref_wav)] * len(chunk), "ref_text": [ref_txt] * len(chunk)})
+            attempts.append({"text": chunk, "language": langs, "voice_clone_prompt": p_list, **ns_kw})
+            attempts.append({"text": chunk, "language": langs, "voice_clone_prompt": prompt, **ns_kw})
+        attempts.append({"text": chunk, "language": langs, "ref_audio": [str(ref_wav)] * len(chunk), "ref_text": [ref_txt] * len(chunk), **full_kw})
 
         batch_wavs = None
         batch_sr = None
@@ -215,7 +238,14 @@ def main() -> None:
     parser.add_argument("--boost-per-speaker", type=int, default=60)
     parser.add_argument("--cer-threshold", type=float, default=0.03)
     parser.add_argument("--run-cu-cap", type=float, default=8.0)
+    parser.add_argument("--skip-4a-if-exists", action="store_true")
+    parser.add_argument("--clean-boost-dir", action="store_true")
     args = parser.parse_args()
+
+    if not DEFAULT_ASTRO_TRAIN.exists():
+        raise FileNotFoundError(
+            f"Asama 4B egitim cumleleri bulunamadi: {DEFAULT_ASTRO_TRAIN}. Eval setine fallback yapilmaz."
+        )
 
     storage_root = args.storage_root or (
         Path("/content/drive/MyDrive/astrovoice-train")
@@ -237,8 +267,7 @@ def main() -> None:
     qwen_data = args.work_root / "qwen_data"
     speakers = _ordered_refs(qwen_data / "refs", storage_root / "curation")
     eval_items = json.loads(DEFAULT_EVAL.read_text(encoding="utf-8"))
-    astro_items = json.loads(DEFAULT_ASTRO_TRAIN.read_text(encoding="utf-8"))[: args.boost_per_speaker]
-    print(f"Loaded {len(speakers)} speakers (pilot first: {[s[0] for s in speakers[:2]]}), {len(eval_items)} eval items, {len(astro_items)} boost sentences.")
+    print(f"Loaded {len(speakers)} speakers (pilot first: {[s[0] for s in speakers[:2]]}), {len(eval_items)} eval items.")
 
     # =========================================================================
     # Stage 4A: Zero-Shot Benchmark
@@ -248,63 +277,72 @@ def main() -> None:
     zs_summaries: dict[str, Any] = {}
 
     # 4A.1: erkamk/qwen3-0.6b-tr (pilot 2 x 60 + other 8 x 10 = 200 clips)
-    print(f"\n=== [Stage 4A] erkamk/qwen3-0.6b-tr Zero-Shot Synthesis (batch_size={args.batch_size}) ===")
     m06_id = "erkamk/qwen3-0.6b-tr"
     m06_tag = "qwen3-0.6b-tr"
-    model = _load_qwen_model(m06_id)
-    prompts_06 = {spk: _build_voice_prompt(model, rw, rt) for spk, rw, rt in speakers}
     wav_out_06 = zs_dir / m06_tag / "wavs"
     meta_path_06 = wav_out_06 / "synth_meta.json"
-    prev_meta_06 = json.loads(meta_path_06.read_text(encoding="utf-8")) if meta_path_06.exists() else {}
-    meta_06: dict[str, Any] = {}
-    max_eff_bs_06 = 1
-    done_4a = 0
-    t_4a_start = time.perf_counter()
-    for idx_s, (spk, rw, rt) in enumerate(speakers):
-        if guard.should_stop():
-            break
-        sdir = wav_out_06 / spk
-        sdir.mkdir(parents=True, exist_ok=True)
-        subset = eval_items if idx_s < 2 else eval_items[::6]
-        prompt = prompts_06.get(spk)
-        todo_items, todo_texts = [], []
-        resumed = 0
-        for item in subset:
-            spoken = prepare_for_tts(item["raw_text"], dict_path=DEFAULT_DICT, apply_suggest=True)
-            out_w = sdir / f"{item['id']}.wav"
-            mkey = f"{spk}/{item['id']}.wav"
-            if out_w.exists() and out_w.stat().st_size > 1000:
-                meta_06[mkey] = prev_meta_06.get(mkey) or {"spoken_text": spoken, "rtf": None}
-                resumed += 1
-            else:
-                todo_items.append((item, spoken, out_w, mkey))
-                todo_texts.append(spoken)
+    existing_06_cnt = len(list(wav_out_06.rglob("*.wav"))) if wav_out_06.exists() else 0
+    skip_4a_06 = args.skip_4a_if_exists and meta_path_06.exists() and existing_06_cnt >= 180
 
-        eff_bs = 1
-        for off in range(0, len(todo_texts), args.batch_size):
+    model = _load_qwen_model(m06_id)
+    prompts_06 = {spk: _build_voice_prompt(model, rw, rt) for spk, rw, rt in speakers}
+    max_eff_bs_06 = args.batch_size if skip_4a_06 else 1
+    if skip_4a_06:
+        print(f"\n=== [Stage 4A] Skipping 0.6b-tr synthesis ({existing_06_cnt} WAVs already exist) ===")
+    else:
+        print(f"\n=== [Stage 4A] erkamk/qwen3-0.6b-tr Zero-Shot Synthesis (batch_size={args.batch_size}) ===")
+        prev_meta_06 = json.loads(meta_path_06.read_text(encoding="utf-8")) if meta_path_06.exists() else {}
+        meta_06: dict[str, Any] = {}
+        done_4a = 0
+        t_4a_start = time.perf_counter()
+        for idx_s, (spk, rw, rt) in enumerate(speakers):
             if guard.should_stop():
                 break
-            c_items = todo_items[off : off + args.batch_size]
-            c_texts = todo_texts[off : off + args.batch_size]
-            t0 = time.perf_counter()
-            arrs, sr, cur_eff = _synth_batch(model, c_texts, rw, rt, prompt, batch_size=args.batch_size)
-            batch_infer = time.perf_counter() - t0
-            eff_bs = max(eff_bs, cur_eff)
-            max_eff_bs_06 = max(max_eff_bs_06, cur_eff)
-            tot_aud = sum(len(a) / float(sr) for a in arrs)
-            batch_rtf = round(batch_infer / max(0.01, tot_aud), 3)
-            for (item, spoken, out_w, mkey), arr in zip(c_items, arrs):
-                sf.write(str(out_w), arr, sr)
-                meta_06[mkey] = {"spoken_text": spoken, "rtf": batch_rtf}
-        done_4a += len(subset)
-        rate = done_4a / max(0.01, (time.perf_counter() - t_4a_start) / 60.0)
-        print(f"  [4A qwen3-0.6b-tr] {spk}: {len(subset)} clips (resumed={resumed}, new={len(todo_texts)}, eff_bs={eff_bs}, {rate:.1f} clips/min)")
-    meta_path_06.write_text(json.dumps(meta_06, ensure_ascii=False, indent=2), encoding="utf-8")
+            sdir = wav_out_06 / spk
+            sdir.mkdir(parents=True, exist_ok=True)
+            subset = eval_items if idx_s < 2 else eval_items[::6]
+            prompt = prompts_06.get(spk)
+            todo_items, todo_texts = [], []
+            resumed = 0
+            for item in subset:
+                spoken = prepare_for_tts(item["raw_text"], dict_path=DEFAULT_DICT, apply_suggest=True)
+                out_w = sdir / f"{item['id']}.wav"
+                mkey = f"{spk}/{item['id']}.wav"
+                if out_w.exists() and out_w.stat().st_size > 1000:
+                    meta_06[mkey] = prev_meta_06.get(mkey) or {"spoken_text": spoken, "rtf": None}
+                    resumed += 1
+                else:
+                    todo_items.append((item, spoken, out_w, mkey))
+                    todo_texts.append(spoken)
+
+            eff_bs = 1
+            for off in range(0, len(todo_texts), args.batch_size):
+                if guard.should_stop():
+                    break
+                c_items = todo_items[off : off + args.batch_size]
+                c_texts = todo_texts[off : off + args.batch_size]
+                t0 = time.perf_counter()
+                arrs, sr, cur_eff = _synth_batch(model, c_texts, rw, rt, prompt, batch_size=args.batch_size)
+                batch_infer = time.perf_counter() - t0
+                eff_bs = max(eff_bs, cur_eff)
+                max_eff_bs_06 = max(max_eff_bs_06, cur_eff)
+                tot_aud = sum(len(a) / float(sr) for a in arrs)
+                batch_rtf = round(batch_infer / max(0.01, tot_aud), 3)
+                for (item, spoken, out_w, mkey), arr in zip(c_items, arrs):
+                    sf.write(str(out_w), arr, sr)
+                    meta_06[mkey] = {"spoken_text": spoken, "rtf": batch_rtf}
+            done_4a += len(subset)
+            rate = done_4a / max(0.01, (time.perf_counter() - t_4a_start) / 60.0)
+            print(f"  [4A qwen3-0.6b-tr] {spk}: {len(subset)} clips (resumed={resumed}, new={len(todo_texts)}, eff_bs={eff_bs}, {rate:.1f} clips/min)")
+        meta_path_06.write_text(json.dumps(meta_06, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Stage 4B using already-loaded qwen3-0.6b-tr
     boost_limit = args.boost_per_speaker if max_eff_bs_06 >= 2 else min(args.boost_per_speaker, 25)
     astro_items = json.loads(DEFAULT_ASTRO_TRAIN.read_text(encoding="utf-8"))[:boost_limit]
     boost_dir = storage_root / "astronomy_boost_slice"
+    if args.clean_boost_dir and boost_dir.exists():
+        shutil.rmtree(boost_dir, ignore_errors=True)
+        print("Cleaned old astronomy_boost_slice directory.")
     boost_wavs = boost_dir / "wavs"
     boost_wavs.mkdir(parents=True, exist_ok=True)
     boost_candidates: list[dict[str, str]] = []
@@ -417,6 +455,7 @@ def main() -> None:
     assert transcribe is not None, "faster-whisper large-v3-turbo transcriber unavailable!"
 
     kept_rows: list[str] = []
+    boost_manifest: list[dict[str, Any]] = []
     kept_by_spk: Counter[str] = Counter()
     kept_cers: list[float] = []
     dropped = 0
@@ -433,6 +472,19 @@ def main() -> None:
             kept_rows.append(f"{cand['rel']}|{cand['spk']}|{safe_txt}")
             kept_by_spk[cand["spk"]] += 1
             kept_cers.append(best_cer)
+            boost_manifest.append({
+                "rel": cand["rel"],
+                "speaker": cand["spk"],
+                "raw_text": cand["raw"],
+                "spoken_text": safe_txt,
+                "asr_transcript": hyp,
+                "cer_spoken": cer_s,
+                "cer_raw": cer_r,
+                "cer_best": best_cer,
+                "cer_threshold": args.cer_threshold,
+                "synthetic": True,
+                "teacher_model": m06_id,
+            })
         else:
             dropped += 1
             out_p.unlink(missing_ok=True)
@@ -440,6 +492,10 @@ def main() -> None:
             print(f"  [4B filter] {idx_c}/{len(boost_candidates)} checked (kept={len(kept_rows)}, dropped={dropped})")
 
     (boost_dir / "metadata.csv").write_text("\n".join(kept_rows) + ("\n" if kept_rows else ""), encoding="utf-8")
+    (boost_dir / "boost_manifest.jsonl").write_text(
+        "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in boost_manifest),
+        encoding="utf-8",
+    )
     del transcribe
     _clear_cuda()
     ck_final = guard.checkpoint("4B_complete")

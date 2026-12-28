@@ -7,7 +7,7 @@
   {
     "id": "news_002",
     "raw_text": "NASA'nın Artemis IV Ay görevi, SpaceX'in Starship aracının iniş aracı olarak kullanılması durumunda oldukça karmaşık bir sürece sahne olacak.",
-    "spoken_text": "Nasa'nın Artemis IV Ay görevi, Speys İks'in Starşip aracının iniş aracı olarak kullanılması durumunda oldukça karmaşık bir sürece sahne olacak."
+    "spoken_text": "Nasa'nın Artemis dört Ay görevi, Speys İks'in Starşip aracının iniş aracı olarak kullanılması durumunda oldukça karmaşık bir sürece sahne olacak."
   },
   {
     "id": "news_003",
@@ -152,7 +152,7 @@
   {
     "id": "news_031",
     "raw_text": "Artemis III'ün Dünya yörüngesinde test edilerek 2028'de Ay'a iniş planlanması, insanlı Ay misyonlarının yeni takvimini netleştiriyor.",
-    "spoken_text": "Artemis III'ün Dünya yörüngesinde test edilerek iki bin yirmi sekiz'de Ay'a iniş planlanması, insanlı Ay misyonlarının yeni takvimini netleştiriyor."
+    "spoken_text": "Artemis üç'ün Dünya yörüngesinde test edilerek iki bin yirmi sekiz'de Ay'a iniş planlanması, insanlı Ay misyonlarının yeni takvimini netleştiriyor."
   },
   {
     "id": "news_032",
@@ -187,12 +187,12 @@
   {
     "id": "news_038",
     "raw_text": "James Webb Uzay Teleskobu, Samanyolu'nun bir uydu galaksisinde 161.000 ışık yılı uzakta bulunan yeni bir yıldız oluşum bölgesini gözlemledi.",
-    "spoken_text": "Ceyms Veb Uzay Teleskobu, Samanyolu'nun bir uydu galaksisinde 161.000 ışık yılı uzakta bulunan yeni bir yıldız oluşum bölgesini gözlemledi."
+    "spoken_text": "Ceyms Veb Uzay Teleskobu, Samanyolu'nun bir uydu galaksisinde yüz altmış bir bin ışık yılı uzakta bulunan yeni bir yıldız oluşum bölgesini gözlemledi."
   },
   {
     "id": "news_039",
     "raw_text": "Hubble ve JWST'nin ortak gözlemleri, yıldız geribildiriminin ve ortam kimyasının yıldız doğumunu nasıl yönlendirdiğini doğrudan aydınlatıyor.",
-    "spoken_text": "Habıl ve James Webb Uzay Teleskobu'nin ortak gözlemleri, yıldız geribildiriminin ve ortam kimyasının yıldız doğumunu nasıl yönlendirdiğini doğrudan aydınlatıyor."
+    "spoken_text": "Habıl ve Ceyms Veb Uzay Teleskobu'nun ortak gözlemleri, yıldız geribildiriminin ve ortam kimyasının yıldız doğumunu nasıl yönlendirdiğini doğrudan aydınlatıyor."
   },
   {
     "id": "news_040",
@@ -272,7 +272,7 @@
   {
     "id": "news_055",
     "raw_text": "Artemis IV kapsamında Starship'in Ay inişi için iki farklı yörüngede kaç ikmal uçuşu yapacağının belirsizliğini ve görevin lojistik zorluğunu ortaya koyuyor.",
-    "spoken_text": "Artemis IV kapsamında Starşip'in Ay inişi için iki farklı yörüngede kaç ikmal uçuşu yapacağının belirsizliğini ve görevin lojistik zorluğunu ortaya koyuyor."
+    "spoken_text": "Artemis dört kapsamında Starşip'in Ay inişi için iki farklı yörüngede kaç ikmal uçuşu yapacağının belirsizliğini ve görevin lojistik zorluğunu ortaya koyuyor."
   },
   {
     "id": "news_056",
@@ -337,7 +337,7 @@
   {
     "id": "news_068",
     "raw_text": "Gökbilimciler, James Webb Uzay Teleskobu (JWST) verilerini kullanarak yıldız parıltısında gizlenen sönük ötegezegenleri tespit etmeyi kolaylaştıran yeni bir yöntem geliştirdi.",
-    "spoken_text": "Gökbilimciler, Ceyms Veb Uzay Teleskobu (James Webb Uzay Teleskobu) verilerini kullanarak yıldız parıltısında gizlenen sönük ötegezegenleri tespit etmeyi kolaylaştıran yeni bir yöntem geliştirdi."
+    "spoken_text": "Gökbilimciler, Ceyms Veb Uzay Teleskobu (Ceyms Veb Uzay Teleskobu) verilerini kullanarak yıldız parıltısında gizlenen sönük ötegezegenleri tespit etmeyi kolaylaştıran yeni bir yöntem geliştirdi."
   },
   {
     "id": "news_069",
@@ -357,7 +357,7 @@
   {
     "id": "news_072",
     "raw_text": "NASA, Artemis III projesi kapsamında Ay'a insanlı bir görev göndermeyi planlıyor.",
-    "spoken_text": "Nasa, Artemis III projesi kapsamında Ay'a insanlı bir görev göndermeyi planlıyor."
+    "spoken_text": "Nasa, Artemis üç projesi kapsamında Ay'a insanlı bir görev göndermeyi planlıyor."
   },
   {
     "id": "news_073",
@@ -417,7 +417,7 @@
   {
     "id": "news_084",
     "raw_text": "NASA, Artemis III görevinin resmi takvimini güncelleyerek Ay'a iniş sürecini yeniden yapılandırdı.",
-    "spoken_text": "Nasa, Artemis III görevinin resmi takvimini güncelleyerek Ay'a iniş sürecini yeniden yapılandırdı."
+    "spoken_text": "Nasa, Artemis üç görevinin resmi takvimini güncelleyerek Ay'a iniş sürecini yeniden yapılandırdı."
   },
   {
     "id": "news_085",
@@ -522,7 +522,7 @@
   {
     "id": "news_105",
     "raw_text": "Ay'ın yörünge uç noktası ve M33 galaksisinin gözlem koşulları gibi haftalık önemli gök olaylarını özetlemektedir.",
-    "spoken_text": "Ay'ın yörünge uç noktası ve M üç üç galaksisinin gözlem koşulları gibi haftalık önemli gök olaylarını özetlemektedir."
+    "spoken_text": "Ay'ın yörünge uç noktası ve M otuz üç galaksisinin gözlem koşulları gibi haftalık önemli gök olaylarını özetlemektedir."
   },
   {
     "id": "news_106",
@@ -567,7 +567,7 @@
   {
     "id": "news_114",
     "raw_text": "NASA, astronotları yeniden Ay yüzeyine indirmeyi hedefleyen Artemis III görevinin güncel yol haritasını paylaşıyor.",
-    "spoken_text": "Nasa, astronotları yeniden Ay yüzeyine indirmeyi hedefleyen Artemis III görevinin güncel yol haritasını paylaşıyor."
+    "spoken_text": "Nasa, astronotları yeniden Ay yüzeyine indirmeyi hedefleyen Artemis üç görevinin güncel yol haritasını paylaşıyor."
   },
   {
     "id": "news_115",
@@ -697,12 +697,12 @@
   {
     "id": "news_140",
     "raw_text": "Şirket, NASA'nın Artemis IV görevi için seçim sürecine odaklanarak insanlı Ay programındaki varlığını güçlendirmeyi amaçlıyor.",
-    "spoken_text": "Şirket, Nasa'nın Artemis IV görevi için seçim sürecine odaklanarak insanlı Ay programındaki varlığını güçlendirmeyi amaçlıyor."
+    "spoken_text": "Şirket, Nasa'nın Artemis dört görevi için seçim sürecine odaklanarak insanlı Ay programındaki varlığını güçlendirmeyi amaçlıyor."
   },
   {
     "id": "news_141",
     "raw_text": "NASA'nın Artemis II Ay görevi fırlatması, Dünya'nın üst atmosferinde GPS sinyallerini aksatacak büyüklükte bir delik oluşturdu.",
-    "spoken_text": "Nasa'nın Artemis II Ay görevi fırlatması, Dünya'nın üst atmosferinde ci pi es sinyallerini aksatacak büyüklükte bir delik oluşturdu."
+    "spoken_text": "Nasa'nın Artemis iki Ay görevi fırlatması, Dünya'nın üst atmosferinde ci pi es sinyallerini aksatacak büyüklükte bir delik oluşturdu."
   },
   {
     "id": "news_142",
@@ -767,7 +767,7 @@
   {
     "id": "news_154",
     "raw_text": "Gökbilimciler, ev sahibi galaksinin merkezinden 1.000 parsekten daha uzakta bir yıldızı parçalayan devasa bir kara delik keşfetti.",
-    "spoken_text": "Gökbilimciler, ev sahibi galaksinin merkezinden 1.000 parsekten daha uzakta bir yıldızı parçalayan devasa bir kara delik keşfetti."
+    "spoken_text": "Gökbilimciler, ev sahibi galaksinin merkezinden bin parsekten daha uzakta bir yıldızı parçalayan devasa bir kara delik keşfetti."
   },
   {
     "id": "news_155",
@@ -787,12 +787,12 @@
   {
     "id": "news_158",
     "raw_text": "James Webb Uzay Teleskobu'nun Ayın Fotoğrafı serisinde, MACS J0454.1-0300 kümesine ait parıldayan altın renkli galaksiler sergilendi.",
-    "spoken_text": "Ceyms Veb Uzay Teleskobu'nun Ayın Fotoğrafı serisinde, MACS J0454.1-üç yüz kümesine ait parıldayan altın renkli galaksiler sergilendi."
+    "spoken_text": "Ceyms Veb Uzay Teleskobu'nun Ayın Fotoğrafı serisinde, MACS je sıfır dört beş dört nokta bir sıfır üç sıfır sıfır kümesine ait parıldayan altın renkli galaksiler sergilendi."
   },
   {
     "id": "news_159",
     "raw_text": "Artemis II görevine ait kapsamlı veriler, insanlığın Ay yörüngesine dönüş hazırlıklarındaki ilerlemeyi doğrudan gözler önüne seriyor.",
-    "spoken_text": "Artemis II görevine ait kapsamlı veriler, insanlığın Ay yörüngesine dönüş hazırlıklarındaki ilerlemeyi doğrudan gözler önüne seriyor."
+    "spoken_text": "Artemis iki görevine ait kapsamlı veriler, insanlığın Ay yörüngesine dönüş hazırlıklarındaki ilerlemeyi doğrudan gözler önüne seriyor."
   },
   {
     "id": "news_160",
@@ -857,7 +857,7 @@
   {
     "id": "news_172",
     "raw_text": "Artemis I göreviyle Ay yörüngesine gönderilen Orion uzay aracındaki insan benzeri mankenler, derin uzay radyasyonunu başarıyla kaydetti.",
-    "spoken_text": "Artemis I göreviyle Ay yörüngesine gönderilen Orion uzay aracındaki insan benzeri mankenler, derin uzay radyasyonunu başarıyla kaydetti."
+    "spoken_text": "Artemis bir göreviyle Ay yörüngesine gönderilen Orion uzay aracındaki insan benzeri mankenler, derin uzay radyasyonunu başarıyla kaydetti."
   },
   {
     "id": "news_173",
@@ -957,7 +957,7 @@
   {
     "id": "news_192",
     "raw_text": "İnsanlı Ay inişini hedefleyen Artemis III görevinin takvimi ve operasyonel hazırlıkları hakkında doğrudan NASA'dan en güncel bilgileri sunuyor.",
-    "spoken_text": "İnsanlı Ay inişini hedefleyen Artemis III görevinin takvimi ve operasyonel hazırlıkları hakkında doğrudan Nasa'dan en güncel bilgileri sunuyor."
+    "spoken_text": "İnsanlı Ay inişini hedefleyen Artemis üç görevinin takvimi ve operasyonel hazırlıkları hakkında doğrudan Nasa'dan en güncel bilgileri sunuyor."
   },
   {
     "id": "news_193",
@@ -972,7 +972,7 @@
   {
     "id": "news_195",
     "raw_text": "NASA'nın Artemis III takvimini ve ticari iniş araçlarının planlarını netleştirmesi, Ay'a insanlı dönüş sürecinin yol haritasını somutlaştırıyor.",
-    "spoken_text": "Nasa'nın Artemis III takvimini ve ticari iniş araçlarının planlarını netleştirmesi, Ay'a insanlı dönüş sürecinin yol haritasını somutlaştırıyor."
+    "spoken_text": "Nasa'nın Artemis üç takvimini ve ticari iniş araçlarının planlarını netleştirmesi, Ay'a insanlı dönüş sürecinin yol haritasını somutlaştırıyor."
   },
   {
     "id": "news_196",
@@ -1207,17 +1207,17 @@
   {
     "id": "news_242",
     "raw_text": "Yörüngedeki uydu sayısının 15.000'i aşması ve milyonlarcasının planlanması, teleskop gözlemleri ve GPS altyapısı için ciddi gürültü paraziti riski oluşturuyor.",
-    "spoken_text": "Yörüngedeki uydu sayısının 15.000'i aşması ve milyonlarcasının planlanması, teleskop gözlemleri ve ci pi es altyapısı için ciddi gürültü paraziti riski oluşturuyor."
+    "spoken_text": "Yörüngedeki uydu sayısının on beş bin'i aşması ve milyonlarcasının planlanması, teleskop gözlemleri ve ci pi es altyapısı için ciddi gürültü paraziti riski oluşturuyor."
   },
   {
     "id": "news_243",
     "raw_text": "NASA'nın yarım asır sonra Ay çevresine gerçekleştireceği ilk insanlı görev olan Artemis II'nin komutanı Reid Wiseman, aktif astronotluk görevinden emekli oldu.",
-    "spoken_text": "Nasa'nın yarım asır sonra Ay çevresine gerçekleştireceği ilk insanlı görev olan Artemis II'nin komutanı Reid Wiseman, aktif astronotluk görevinden emekli oldu."
+    "spoken_text": "Nasa'nın yarım asır sonra Ay çevresine gerçekleştireceği ilk insanlı görev olan Artemis iki'nin komutanı Reid Wiseman, aktif astronotluk görevinden emekli oldu."
   },
   {
     "id": "news_244",
     "raw_text": "Artemis III roket iticisi segmentlerinin birleştirilmesi, NASA'nın insanlı Ay inişi misyonuna yönelik donanım hazırlıklarında kritik bir aşamayı temsil ediyor.",
-    "spoken_text": "Artemis III roket iticisi segmentlerinin birleştirilmesi, Nasa'nın insanlı Ay inişi misyonuna yönelik donanım hazırlıklarında kritik bir aşamayı temsil ediyor."
+    "spoken_text": "Artemis üç roket iticisi segmentlerinin birleştirilmesi, Nasa'nın insanlı Ay inişi misyonuna yönelik donanım hazırlıklarında kritik bir aşamayı temsil ediyor."
   },
   {
     "id": "news_245",

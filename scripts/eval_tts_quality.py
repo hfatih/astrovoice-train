@@ -33,14 +33,53 @@ def _levenshtein(seq_a: list[str] | str, seq_b: list[str] | str) -> int:
     return prev[-1]
 
 
-def compute_wer_cer(ref_text: str, hyp_text: str) -> tuple[float, float]:
+def compute_wer_cer_details(ref_text: str, hyp_text: str) -> tuple[float, float, int, int, int, int]:
     ref_c = clean_for_metrics(ref_text)
     hyp_c = clean_for_metrics(hyp_text)
     ref_words = ref_c.split()
     hyp_words = hyp_c.split()
-    wer = _levenshtein(ref_words, hyp_words) / max(1, len(ref_words))
-    cer = _levenshtein(ref_c, hyp_c) / max(1, len(ref_c))
-    return round(wer, 4), round(cer, 4)
+    w_dist = _levenshtein(ref_words, hyp_words)
+    c_dist = _levenshtein(ref_c, hyp_c)
+    w_len = max(1, len(ref_words))
+    c_len = max(1, len(ref_c))
+    return round(w_dist / w_len, 4), round(c_dist / c_len, 4), w_dist, w_len, c_dist, c_len
+
+
+def compute_wer_cer(ref_text: str, hyp_text: str) -> tuple[float, float]:
+    wer, cer, *_ = compute_wer_cer_details(ref_text, hyp_text)
+    return wer, cer
+
+
+def _inspect_audio_wav(wav_path: Path) -> tuple[float, float, bool]:
+    """WAV dosyasinin gercek suresini, peak genligini ve temel ses sagligini kontrol eder."""
+    try:
+        import numpy as np
+        import soundfile as sf
+
+        arr, sr = sf.read(str(wav_path), dtype="float32")
+        arr = np.asarray(arr, dtype=np.float32)
+        dur = len(arr) / float(max(1, sr))
+        peak = float(np.max(np.abs(arr))) if len(arr) else 0.0
+        return round(dur, 3), round(peak, 5), (dur >= 0.3 and peak >= 0.005)
+    except Exception:
+        try:
+            import struct
+            import wave
+
+            with wave.open(str(wav_path), "rb") as wf:
+                frames = wf.getnframes()
+                sr = max(1, wf.getframerate())
+                sampwidth = wf.getsampwidth()
+                raw = wf.readframes(frames)
+            dur = frames / float(sr)
+            if sampwidth == 2 and len(raw) >= 2:
+                vals = struct.unpack(f"<{len(raw) // 2}h", raw[: (len(raw) // 2) * 2])
+                peak = max(abs(v) for v in vals) / 32768.0 if vals else 0.0
+            else:
+                peak = 0.0
+            return round(dur, 3), round(peak, 5), (dur >= 0.3 and peak >= 0.005)
+        except Exception:
+            return 0.0, 0.0, False
 
 
 def load_transcriber(model_name: str = "large-v3-turbo", device: str = "auto"):
@@ -148,9 +187,11 @@ def build_review_html(rows: list[dict[str, Any]], summary: dict[str, Any], out_h
 <div class="wrap">
   <h1>AstroVoice Dinleme ve Kalite Raporu</h1>
   <div class="summary">
-    <div class="stat">Örnek: <b>{summary['count']}</b></div>
-    <div class="stat">Ort. WER: <b>{summary.get('avg_wer_pct', '—')}</b></div>
-    <div class="stat">Ort. CER: <b>{summary.get('avg_cer_pct', '—')}</b></div>
+    <div class="stat">Durum: <b>{summary.get('status', 'OK')}</b></div>
+    <div class="stat">Örnek: <b>{summary['count']}</b> (Sorunlu: <b>{summary.get('failed_clips', 0)}</b>)</div>
+    <div class="stat">Makro WER / CER: <b>{summary.get('avg_wer_pct', '—')} / {summary.get('avg_cer_pct', '—')}</b></div>
+    <div class="stat">Mikro WER / CER: <b>{summary.get('micro_wer_pct', '—')} / {summary.get('micro_cer_pct', '—')}</b></div>
+    <div class="stat">İpucu Eşleşme: <b>{summary.get('hints_hit_pct', '—')}</b></div>
     <div class="stat">Ort. UTMOS: <b>{summary.get('avg_utmos', '—')}</b></div>
     <div class="stat">Ort. RTF: <b>{summary.get('avg_rtf', '—')}</b></div>
   </div>
@@ -195,6 +236,8 @@ def evaluate_directory(
 
     wavs = sorted(wav_dir.rglob("*.wav"))
     rows: list[dict[str, Any]] = []
+    tot_w_dist = tot_w_len = tot_c_dist = tot_c_len = 0
+    hints_hit = hints_total = failed_clips = 0
     for wav in wavs:
         stem = wav.stem
         item = eval_items.get(stem)
@@ -205,9 +248,26 @@ def evaluate_directory(
         mkey = wav.relative_to(wav_dir).as_posix()
         meta = synth_meta.get(mkey, {})
         spoken_text = meta.get("spoken_text") or item["raw_text"]
-        transcript = transcribe(wav) if transcribe else None
-        wer, cer = compute_wer_cer(spoken_text, transcript) if transcript is not None else (None, None)
-        utmos = score_mos(wav) if score_mos else None
+        dur_s, peak, audio_ok = _inspect_audio_wav(wav)
+        if not audio_ok:
+            failed_clips += 1
+        transcript = transcribe(wav) if (transcribe and audio_ok) else None
+        if transcript is not None:
+            wer, cer, wd, wl, cd, cl = compute_wer_cer_details(spoken_text, transcript)
+            tot_w_dist += wd
+            tot_w_len += wl
+            tot_c_dist += cd
+            tot_c_len += cl
+        else:
+            wer = cer = None
+        exp_hints = item.get("expected_spoken_hints") or []
+        if transcript is not None and exp_hints:
+            hyp_low = tr_lower(transcript)
+            for h in exp_hints:
+                hints_total += 1
+                if tr_lower(str(h)) in hyp_low:
+                    hints_hit += 1
+        utmos = score_mos(wav) if (score_mos and audio_ok) else None
         rtf = meta.get("rtf")
         rows.append(
             {
@@ -221,20 +281,45 @@ def evaluate_directory(
                 "cer": cer,
                 "utmos": utmos,
                 "rtf": rtf,
+                "dur_s": dur_s,
+                "peak": peak,
+                "audio_ok": audio_ok,
                 "audio_rel": rel,
             }
         )
 
+    def _agg(sub: list[dict[str, Any]]) -> dict[str, Any]:
+        ws = [x["wer"] for x in sub if x["wer"] is not None]
+        cs = [x["cer"] for x in sub if x["cer"] is not None]
+        rs = [x["rtf"] for x in sub if x["rtf"] is not None]
+        return {
+            "count": len(sub),
+            "failed_clips": sum(1 for x in sub if not x["audio_ok"]),
+            "avg_wer_pct": f"{(sum(ws)/len(ws))*100:.2f}%" if ws else "—",
+            "avg_cer_pct": f"{(sum(cs)/len(cs))*100:.2f}%" if cs else "—",
+            "avg_rtf": f"{sum(rs)/len(rs):.3f}" if rs else "—",
+        }
+
+    by_speaker = {s: _agg([r for r in rows if r["speaker"] == s]) for s in sorted({r["speaker"] for r in rows})}
+    by_category = {c: _agg([r for r in rows if r["category"] == c]) for c in sorted({r["category"] for r in rows})}
     wers = [r["wer"] for r in rows if r["wer"] is not None]
     cers = [r["cer"] for r in rows if r["cer"] is not None]
     moses = [r["utmos"] for r in rows if r["utmos"] is not None]
     rtfs = [r["rtf"] for r in rows if r["rtf"] is not None]
+    status = "FAILED_EMPTY" if len(rows) == 0 else ("WARNING_AUDIO_FAILURES" if failed_clips > 0 else "OK")
     summary = {
+        "status": status,
         "count": len(rows),
+        "failed_clips": failed_clips,
         "avg_wer_pct": f"{(sum(wers)/len(wers))*100:.2f}%" if wers else "—",
         "avg_cer_pct": f"{(sum(cers)/len(cers))*100:.2f}%" if cers else "—",
+        "micro_wer_pct": f"{(tot_w_dist/tot_w_len)*100:.2f}%" if tot_w_len else "—",
+        "micro_cer_pct": f"{(tot_c_dist/tot_c_len)*100:.2f}%" if tot_c_len else "—",
+        "hints_hit_pct": f"{(hints_hit/hints_total)*100:.1f}%" if hints_total else "—",
         "avg_utmos": f"{sum(moses)/len(moses):.3f}" if moses else "—",
         "avg_rtf": f"{sum(rtfs)/len(rtfs):.3f}" if rtfs else "—",
+        "by_speaker": by_speaker,
+        "by_category": by_category,
     }
     build_review_html(rows, summary, out_html)
     json_out = out_html.with_suffix(".json")

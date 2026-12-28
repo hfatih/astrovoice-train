@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import time
 from datetime import datetime, timezone
@@ -134,8 +135,12 @@ class BudgetGuard:
         if self.ledger_path.exists():
             try:
                 return json.loads(self.ledger_path.read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                pass
+            except (OSError, ValueError) as exc:
+                backup = self.ledger_path.with_name(f"{self.ledger_path.name}.corrupt.{int(self._time())}")
+                shutil.copy2(self.ledger_path, backup)
+                raise RuntimeError(
+                    f"Bozuk CU defteri tespit edildi ({self.ledger_path}); yedek alindi: {backup}"
+                ) from exc
         return {"months": {}, "runs": []}
 
     def _save_ledger(self, data: dict) -> None:
@@ -233,17 +238,25 @@ class BudgetGuard:
             "should_stop": stop,
         }
 
+    def _live_delta_cu(self) -> float:
+        if self._last_tick is None or self.cu_per_hr <= 0:
+            return 0.0
+        elapsed = max(0.0, self._time() - float(self._last_tick))
+        return (elapsed / 3600.0) * self.cu_per_hr
+
     def should_stop(self, monthly_total: float | None = None) -> bool:
         if self.cu_per_hr <= 0:
             return False
         m_used = self.monthly_cu_used() if monthly_total is None else monthly_total
-        return self.run_cu_used >= self.run_cu_cap or m_used >= self.monthly_hard_cap
+        live = 0.0 if monthly_total is not None else self._live_delta_cu()
+        return (self.run_cu_used + live) >= self.run_cu_cap or (m_used + live) >= self.monthly_hard_cap
 
     def max_wall_seconds(self) -> int:
         if self.cu_per_hr <= 0:
             return 12 * 3600
-        monthly_rem = max(0.0, self.monthly_hard_cap - self.monthly_cu_used())
-        run_rem = max(0.0, self.run_cu_cap - self.run_cu_used)
+        live = self._live_delta_cu()
+        monthly_rem = max(0.0, self.monthly_hard_cap - (self.monthly_cu_used() + live))
+        run_rem = max(0.0, self.run_cu_cap - (self.run_cu_used + live))
         allowed_cu = min(monthly_rem, run_rem)
         return max(0, int((allowed_cu / self.cu_per_hr) * 3600))
 
