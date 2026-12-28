@@ -105,13 +105,23 @@ def _load_audio_16k_mono(wav_path: Path):
     return np.ascontiguousarray(y, dtype=np.float32)
 
 
+def _resolve_hf_whisper_id(model_name: str) -> str:
+    return model_name if "/" in model_name else f"openai/whisper-{model_name}"
+
+
 def load_transcriber(model_name: str = "large-v3-turbo", device: str = "auto"):
+    want_cuda = (device == "cuda") or (device == "auto" and _has_cuda())
+
+    # Path 1: faster-whisper on requested device (with CUDA smoke check for cu12/cu13 compatibility)
     try:
+        import numpy as np
         from faster_whisper import WhisperModel
 
-        dev = "cuda" if device == "auto" and _has_cuda() else ("cpu" if device == "auto" else device)
-        compute = "float16" if dev == "cuda" else "int8"
+        dev = "cuda" if want_cuda else "cpu"
+        compute = "float16" if want_cuda else "int8"
         wm = WhisperModel(model_name, device=dev, compute_type=compute)
+        if want_cuda:
+            list(wm.transcribe(np.zeros(3200, dtype=np.float32), language="tr")[0])
 
         def _tx(wav_path: Path) -> str:
             audio = _load_audio_16k_mono(wav_path)
@@ -119,17 +129,71 @@ def load_transcriber(model_name: str = "large-v3-turbo", device: str = "auto"):
             return " ".join(seg.text.strip() for seg in segments).strip()
 
         return _tx
-    except ImportError:
-        pass
+    except Exception as exc:
+        if want_cuda:
+            print(f"WARN faster-whisper CUDA unavailable ({exc}); falling back to PyTorch transformers Whisper.")
+        try:
+            del wm  # type: ignore[name-defined]
+        except Exception:
+            pass
 
+    # Path 2: PyTorch CUDA-native Hugging Face Whisper (CUDA 13 compatible, bfloat16 on A100/G4/L4)
+    try:
+        import torch
+        from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor
+
+        hf_id = _resolve_hf_whisper_id(model_name)
+        dev = "cuda:0" if (want_cuda and torch.cuda.is_available()) else "cpu"
+        dtype = (
+            torch.bfloat16
+            if (dev.startswith("cuda") and torch.cuda.is_bf16_supported())
+            else (torch.float16 if dev.startswith("cuda") else torch.float32)
+        )
+        proc = AutoProcessor.from_pretrained(hf_id)
+        try:
+            hf_model = AutoModelForSpeechSeq2Seq.from_pretrained(hf_id, dtype=dtype, low_cpu_mem_usage=True).to(dev).eval()
+        except TypeError:
+            hf_model = AutoModelForSpeechSeq2Seq.from_pretrained(hf_id, torch_dtype=dtype, low_cpu_mem_usage=True).to(dev).eval()
+
+        def _tx_hf(wav_path: Path) -> str:
+            audio = _load_audio_16k_mono(wav_path)
+            if isinstance(audio, str):
+                raise RuntimeError("soundfile/numpy gerekli")
+            inputs = proc(audio, sampling_rate=16000, return_tensors="pt")
+            feats = inputs.input_features.to(device=dev, dtype=dtype)
+            with torch.no_grad():
+                ids = hf_model.generate(feats, language="tr", task="transcribe", max_new_tokens=256)
+            return proc.batch_decode(ids, skip_special_tokens=True)[0].strip()
+
+        return _tx_hf
+    except Exception as exc:
+        print(f"WARN transformers Whisper fallback failed: {exc}")
+
+    # Path 3: faster-whisper CPU fallback if CUDA paths failed
+    if want_cuda:
+        try:
+            from faster_whisper import WhisperModel
+
+            wm_cpu = WhisperModel(model_name, device="cpu", compute_type="int8")
+
+            def _tx_cpu(wav_path: Path) -> str:
+                audio = _load_audio_16k_mono(wav_path)
+                segments, _ = wm_cpu.transcribe(audio, language="tr", beam_size=3)
+                return " ".join(seg.text.strip() for seg in segments).strip()
+
+            return _tx_cpu
+        except Exception:
+            pass
+
+    # Path 4: openai-whisper
     try:
         import whisper
 
-        wm = whisper.load_model(model_name)
+        wm_oai = whisper.load_model(model_name)
 
         def _tx_oai(wav_path: Path) -> str:
             audio = _load_audio_16k_mono(wav_path)
-            res = wm.transcribe(audio, language="tr")
+            res = wm_oai.transcribe(audio, language="tr")
             return str(res.get("text", "")).strip()
 
         return _tx_oai
