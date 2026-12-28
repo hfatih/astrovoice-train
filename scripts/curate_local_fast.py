@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 import argparse
+import html as html_lib
 import io
 import json
-import html as html_lib
+import os
 import shutil
 import sys
 import tarfile
@@ -13,6 +14,9 @@ from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
+
+os.environ.setdefault("HF_HUB_DOWNLOAD_TIMEOUT", "90")
+os.environ.setdefault("HF_HUB_ETAG_TIMEOUT", "30")
 
 import librosa
 import numpy as np
@@ -307,9 +311,25 @@ def main() -> None:
         repo_type="dataset",
         allow_patterns=[r["file_name"] for r in ant_selected_rows],
         local_dir=str(ant_raw),
-        max_workers=8,
+        max_workers=4,
     )
-    snapshot_download(TSC94_REPO, repo_type="dataset", allow_patterns=["*.parquet", "**/*.parquet"], local_dir=str(tsc_raw), max_workers=8)
+    if tsc_raw.exists():
+        for inc in tsc_raw.rglob("*.incomplete"):
+            inc.unlink(missing_ok=True)
+    try:
+        snapshot_download(
+            TSC94_REPO,
+            repo_type="dataset",
+            allow_patterns=["*.parquet", "**/*.parquet"],
+            local_dir=str(tsc_raw),
+            max_workers=2,
+        )
+    except Exception as exc:
+        cached_cnt = len(list(tsc_raw.rglob("*.parquet"))) if tsc_raw.exists() else 0
+        if cached_cnt >= 30:
+            print(f"WARN: tsc94 snapshot_download partial/timeout ({type(exc).__name__}: {exc}); continuing with {cached_cnt} cached shards.")
+        else:
+            raise
     guard.checkpoint("parquet_downloaded")
 
     tsc_files = sorted(tsc_raw.rglob("*.parquet"))
