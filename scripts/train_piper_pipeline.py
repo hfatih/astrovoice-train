@@ -3,9 +3,12 @@ from __future__ import annotations
 
 import argparse
 import csv
+import importlib
 import importlib.util
+import inspect
 import json
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -132,6 +135,31 @@ def _compute_target_epochs(stage: str, mean_sec: float, smoke_only: bool, overri
     return max(lo, min(hi, int(round(base_passes * mean_sec / 0.37))))
 
 
+def _detect_num_workers_flag(piper_mod: str, num_workers: int) -> list[str]:
+    if num_workers <= 0:
+        return []
+    try:
+        mod = importlib.import_module(f"{piper_mod}.vits.dataset")
+        vdm = getattr(mod, "VitsDataModule", None)
+        if vdm and "num_workers" in inspect.signature(vdm.__init__).parameters:
+            return ["--data.num_workers", str(num_workers)]
+    except Exception:
+        pass
+    return []
+
+
+def _find_best_mos_ckpt(run_dir: Path) -> Path | None:
+    best: tuple[float, float, Path] | None = None
+    for p in run_dir.rglob("*val_mos=*.ckpt"):
+        m = re.search(r"val_mos=([0-9]+(?:\.[0-9]+)?)", p.stem)
+        if not m:
+            continue
+        item = (float(m.group(1)), p.stat().st_mtime, p)
+        if best is None or item > best:
+            best = item
+    return best[2] if best else None
+
+
 def _run_piper_cmd(cmd: list[str], guard: BudgetGuard, tick_sec: int = 120, note_prefix: str = "piper") -> int:
     print("Komut:", " ".join(cmd))
     proc = subprocess.Popen(cmd)
@@ -162,6 +190,8 @@ def main() -> None:
     parser.add_argument("--allow-vocoder-fallback", action="store_true")
     parser.add_argument("--max-epochs", type=int, default=None)
     parser.add_argument("--batch-size", type=int, default=None)
+    parser.add_argument("--val-every-n-epochs", type=int, default=None)
+    parser.add_argument("--num-workers", type=int, default=8)
     parser.add_argument("--run-cu-cap", type=float, default=None)
     parser.add_argument("--smoke-only", action="store_true")
     parser.add_argument("--skip-whisper", action="store_true")
@@ -190,14 +220,31 @@ def main() -> None:
     data_dir, train_csv, data_meta = _prepare_dataset(args.stage, storage_root, args.work_root, allow_boost=not args.smoke_only)
     target_epochs = _compute_target_epochs(args.stage, data_meta["sampled_mean_dur_sec"], args.smoke_only, args.max_epochs)
     expected_spks = data_meta["expected_num_speakers"]
+    val_every = (
+        args.val_every_n_epochs
+        if args.val_every_n_epochs is not None
+        else (1 if args.smoke_only else (15 if args.stage == "pilot" else 10))
+    )
 
     run_tag = "smoke_" + args.stage if args.smoke_only else ("piper_pilot_2spk" if args.stage == "pilot" else "piper_full_10spk")
-    run_dir = storage_root / "runs" / run_tag
-    if args.smoke_only and run_dir.exists():
-        shutil.rmtree(run_dir)
-    run_dir.mkdir(parents=True, exist_ok=True)
+    local_run_dir = args.work_root / "runs" / run_tag
+    drive_run_dir = storage_root / "runs" / run_tag
+    if args.smoke_only:
+        if local_run_dir.exists():
+            shutil.rmtree(local_run_dir)
+        if drive_run_dir.exists():
+            shutil.rmtree(drive_run_dir)
+    local_run_dir.mkdir(parents=True, exist_ok=True)
+    drive_run_dir.mkdir(parents=True, exist_ok=True)
     cache_dir = args.work_root / f"cache_{run_tag}"
-    config_out = run_dir / f"{args.stage}_config.json"
+    config_out = local_run_dir / f"{args.stage}_config.json"
+
+    # Cross-session resume support from synced Drive checkpoint
+    if not args.smoke_only and not list(local_run_dir.rglob("*last.ckpt")) and (drive_run_dir / "last.ckpt").exists():
+        shutil.copy2(drive_run_dir / "last.ckpt", local_run_dir / "resumed_last.ckpt")
+        if (drive_run_dir / config_out.name).exists() and not config_out.exists():
+            shutil.copy2(drive_run_dir / config_out.name, config_out)
+        print("Drive last.ckpt yerel NVMe uzerine kopyalandi -> resume edilecek.")
 
     warmstart_ckpt = args.work_root / "warmstart" / "libritts_r_medium.ckpt"
     if args.warmstart_mode == "warmstart" and not warmstart_ckpt.exists():
@@ -205,7 +252,8 @@ def main() -> None:
         print("CC-BY 4.0 LibriTTS-R medium warmstart checkpoint indiriliyor...")
         urllib.request.urlretrieve(WARMSTART_URL, warmstart_ckpt)
 
-    existing_ckpts = sorted(run_dir.rglob("last.ckpt"), key=lambda p: p.stat().st_mtime, reverse=True)
+    dm_extra = _detect_num_workers_flag(piper_mod, args.num_workers)
+    existing_ckpts = sorted(local_run_dir.rglob("*last.ckpt"), key=lambda p: p.stat().st_mtime, reverse=True)
     cmd_base = [
         sys.executable, "-m", piper_mod, "fit",
         "--data.voice_name", f"tr_TR-astronews-{run_tag}-medium",
@@ -218,10 +266,12 @@ def main() -> None:
         "--data.config_path", str(config_out),
         "--data.batch_size", str(batch_size),
         "--data.length_bucketing", "true",
+        *dm_extra,
         "--trainer.precision", str(precision),
+        "--trainer.check_val_every_n_epoch", str(val_every),
         "--trainer.max_epochs", str(target_epochs),
         "--trainer.max_time", guard.max_time_lightning(),
-        "--trainer.default_root_dir", str(run_dir),
+        "--trainer.default_root_dir", str(local_run_dir),
     ]
 
     actual_mode = args.warmstart_mode
@@ -239,7 +289,7 @@ def main() -> None:
     else:
         actual_mode = "warmstart_libritts_r_cc_by"
         rc = _run_piper_cmd(cmd_base + ["--model.warmstart_ckpt", str(warmstart_ckpt)], guard, note_prefix=args.stage)
-        if rc != 0 and not list(run_dir.rglob("last.ckpt")) and not guard.should_stop():
+        if rc != 0 and not list(local_run_dir.rglob("last.ckpt")) and not guard.should_stop():
             if args.allow_vocoder_fallback:
                 print("Tam warmstart yuklenemedi -> acik vocoder_warmstart_ckpt yedegine geciliyor...")
                 actual_mode = "warmstart_vocoder_only_fallback"
@@ -247,8 +297,8 @@ def main() -> None:
             else:
                 raise RuntimeError(f"Piper warmstart egitimi basarisiz oldu (rc={rc}). Detay icin ciktiya bakin.")
 
-    ckpts = sorted(run_dir.rglob("last.ckpt"), key=lambda p: p.stat().st_mtime, reverse=True)
-    assert ckpts, f"Egitim sonunda last.ckpt bulunamadi ({run_dir})!"
+    ckpts = sorted(local_run_dir.rglob("*last.ckpt"), key=lambda p: p.stat().st_mtime, reverse=True)
+    assert ckpts, f"Egitim sonunda last.ckpt bulunamadi ({local_run_dir})!"
     last_ckpt = ckpts[0]
 
     # Smoke-only resume verification: run 1 more epoch from saved last.ckpt!
@@ -260,9 +310,23 @@ def main() -> None:
         cmd_res[ep_i + 1] = "2"
         rc_res = _run_piper_cmd(cmd_res + ["--ckpt_path", str(last_ckpt)], guard, tick_sec=30, note_prefix=f"{args.stage}_resume")
         assert rc_res == 0, f"Smoke resume basarisiz (rc={rc_res})"
-        ckpts = sorted(run_dir.rglob("last.ckpt"), key=lambda p: p.stat().st_mtime, reverse=True)
+        ckpts = sorted(local_run_dir.rglob("*last.ckpt"), key=lambda p: p.stat().st_mtime, reverse=True)
         last_ckpt = ckpts[0]
         resume_verified = True
+
+    # Sync final last.ckpt, config, and best val_mos checkpoint to persistent Drive
+    drive_last_ckpt = drive_run_dir / "last.ckpt"
+    shutil.copy2(last_ckpt, drive_last_ckpt)
+    if config_out.exists():
+        shutil.copy2(config_out, drive_run_dir / config_out.name)
+    best_mos_ckpt = _find_best_mos_ckpt(local_run_dir)
+    best_mos_drive: Path | None = None
+    if best_mos_ckpt and not args.smoke_only:
+        best_mos_drive = drive_run_dir / best_mos_ckpt.name
+        shutil.copy2(best_mos_ckpt, best_mos_drive)
+        export_ckpt = best_mos_ckpt
+    else:
+        export_ckpt = last_ckpt
 
     # Export ONNX & verify in clean inference
     export_dir = storage_root / "exports" / run_tag
@@ -272,7 +336,7 @@ def main() -> None:
 
     subprocess.check_call([
         sys.executable, "-m", f"{piper_mod}.export_onnx",
-        "--checkpoint", str(last_ckpt),
+        "--checkpoint", str(export_ckpt),
         "--output-file", str(onnx_out),
     ])
     shutil.copy2(config_out, json_out)
@@ -347,7 +411,11 @@ def main() -> None:
         "precision": precision,
         "batch_size": batch_size,
         "target_epochs": target_epochs,
-        "last_ckpt": str(last_ckpt),
+        "val_every_n_epochs": val_every,
+        "num_workers": args.num_workers if dm_extra else 0,
+        "last_ckpt": str(drive_last_ckpt),
+        "best_mos_ckpt": str(best_mos_drive) if best_mos_drive else None,
+        "exported_ckpt": str(export_ckpt),
         "onnx_out": str(onnx_out),
         "json_out": str(json_out),
         "speaker_id_map": speaker_map,
