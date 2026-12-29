@@ -231,3 +231,36 @@ def test_load_audio_16k_mono(tmp_path: Path) -> None:
         assert isinstance(out, str)
 
 
+def test_qwen_sft_multi_ref_collate_variable_lengths() -> None:
+    import ast
+    import numpy as np
+
+    src = (ROOT / "scripts" / "train_qwen_sft.py").read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    fn_node = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "_multi_ref_collate")
+    mod = ast.Module(body=[fn_node], type_ignores=[])
+    ns: dict[str, object] = {"Any": object}
+    exec(compile(mod, str(ROOT / "scripts" / "train_qwen_sft.py"), "exec"), ns)
+    collate = ns["_multi_ref_collate"]  # type: ignore[assignment]
+
+    seen_shapes: list[tuple[int, ...]] = []
+
+    def fake_base_collate(items):
+        for it in items:
+            seen_shapes.append(tuple(it["ref_mel"].shape))
+        return {"ref_mels": np.concatenate([it["ref_mel"] for it in items], axis=0), "dummy": len(items)}
+
+    batch = [
+        {"ref_mel": np.zeros((1, 703, 128), dtype=np.float32), "id": 0},
+        {"ref_mel": np.ones((1, 708, 128), dtype=np.float32), "id": 1},
+    ]
+    out = collate(batch, base_collate=fake_base_collate)
+    assert seen_shapes == [(1, 1, 128), (1, 1, 128)]
+    assert isinstance(out["ref_mels"], list)
+    assert [tuple(r.shape) for r in out["ref_mels"]] == [(1, 703, 128), (1, 708, 128)]
+
+    single = collate([{"ref_mel": np.zeros((1, 705, 128), dtype=np.float32), "id": 2}], base_collate=fake_base_collate)
+    assert isinstance(single["ref_mels"], np.ndarray) and tuple(single["ref_mels"].shape) == (1, 705, 128)
+    assert "text_projection" in src and "isinstance(ref_mels_raw, list)" in src
+
+

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import functools
 import gc
 import inspect
 import json
@@ -157,10 +158,19 @@ def _prepare_qwen_manifests(
     return train_abs, val_abs, stats
 
 
+def _multi_ref_collate(batch: list[dict[str, Any]], base_collate: Any) -> dict[str, Any]:
+    """Allow variable-length per-speaker ref_mel tensors without zero-padding distortion."""
+    orig_refs = [b["ref_mel"] for b in batch]
+    tmp_batch = [{**b, "ref_mel": b["ref_mel"][:, :1, :]} for b in batch]
+    out = base_collate(tmp_batch)
+    out["ref_mels"] = orig_refs[0] if len(orig_refs) == 1 else orig_refs
+    return out
+
+
 def _compute_step_loss(qmodel: Any, base_talker: Any, batch: dict[str, torch.Tensor]) -> torch.Tensor:
     input_ids = batch["input_ids"].to("cuda:0")
     codec_ids = batch["codec_ids"].to("cuda:0")
-    ref_mels = batch["ref_mels"].to("cuda:0", dtype=qmodel.dtype)
+    ref_mels_raw = batch["ref_mels"]
     text_embedding_mask = batch["text_embedding_mask"].to("cuda:0")
     codec_embedding_mask = batch["codec_embedding_mask"].to("cuda:0")
     attention_mask = batch["attention_mask"].to("cuda:0")
@@ -168,9 +178,18 @@ def _compute_step_loss(qmodel: Any, base_talker: Any, batch: dict[str, torch.Ten
     codec_mask = batch["codec_mask"].to("cuda:0")
 
     with torch.no_grad():
-        speaker_embedding = qmodel.speaker_encoder(ref_mels).detach()
+        if isinstance(ref_mels_raw, list):
+            speaker_embedding = torch.cat(
+                [qmodel.speaker_encoder(rm.to("cuda:0", dtype=qmodel.dtype)).detach() for rm in ref_mels_raw],
+                dim=0,
+            )
+        else:
+            speaker_embedding = qmodel.speaker_encoder(ref_mels_raw.to("cuda:0", dtype=qmodel.dtype)).detach()
 
-    input_text_embedding = base_talker.model.text_embedding(input_ids[:, :, 0]) * text_embedding_mask
+    text_emb = base_talker.model.text_embedding(input_ids[:, :, 0])
+    if getattr(base_talker, "text_projection", None) is not None:
+        text_emb = base_talker.text_projection(text_emb)
+    input_text_embedding = text_emb * text_embedding_mask
     input_codec_embedding = base_talker.model.codec_embedding(input_ids[:, :, 1]) * codec_embedding_mask
     input_codec_embedding[:, 6, :] = speaker_embedding.to(input_codec_embedding.dtype)
     input_embeddings = input_text_embedding + input_codec_embedding
@@ -216,6 +235,7 @@ def main() -> None:
     parser.add_argument("--grad-accum", type=int, default=4)
     parser.add_argument("--lr", type=float, default=2e-5)
     parser.add_argument("--synth-ratio-cap", type=float, default=0.15)
+    parser.add_argument("--num-workers", type=int, default=2)
     parser.add_argument("--run-cu-cap", type=float, default=15.0)
     parser.add_argument("--smoke-only", action="store_true")
     parser.add_argument("--skip-whisper", action="store_true")
@@ -285,8 +305,21 @@ def main() -> None:
 
     train_ds = TTSDataset(train_codes, model_wrap.processor, qmodel.config)
     val_ds = TTSDataset(val_codes, model_wrap.processor, qmodel.config)
-    train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True, collate_fn=train_ds.collate_fn)
-    val_loader = DataLoader(val_ds, batch_size=min(args.batch_size, max(1, len(val_ds))), shuffle=False, collate_fn=val_ds.collate_fn)
+    nw = max(0, int(args.num_workers)) if not args.smoke_only else 0
+    train_loader = DataLoader(
+        train_ds,
+        batch_size=args.batch_size,
+        shuffle=True,
+        num_workers=nw,
+        collate_fn=functools.partial(_multi_ref_collate, base_collate=train_ds.collate_fn),
+    )
+    val_loader = DataLoader(
+        val_ds,
+        batch_size=min(args.batch_size, max(1, len(val_ds))),
+        shuffle=False,
+        num_workers=nw,
+        collate_fn=functools.partial(_multi_ref_collate, base_collate=val_ds.collate_fn),
+    )
     opt = torch.optim.AdamW(trainable_params, lr=args.lr, weight_decay=0.01)
 
     start_epoch = 1
