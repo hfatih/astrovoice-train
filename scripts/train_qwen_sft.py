@@ -415,7 +415,9 @@ def main() -> None:
             history.append({"epoch": 0, "batches_done": 0, "train_loss": None, "val_loss": round(ep0_val, 4)})
             print(f"Epoch 0 (baseline): val_loss={ep0_val:.4f}")
 
-        first_lora_param = trainable_params[0].detach().clone()
+        first_lora_b = [p.detach().clone() for n, p in qmodel.talker.named_parameters() if p.requires_grad and "lora_B" in n]
+        if not first_lora_b:
+            first_lora_b = [trainable_params[-1].detach().clone()]
 
         def _save_state(ckpt_dir: Path, ep: int, gstep: int, bval: float) -> None:
             ckpt_dir.mkdir(parents=True, exist_ok=True)
@@ -455,9 +457,13 @@ def main() -> None:
                     global_step += 1
 
                 if global_step == 1 and step_idx == min(args.grad_accum, len(train_loader)):
-                    delta = float((trainable_params[0].detach() - first_lora_param).norm().item())
+                    cur_b = [p.detach() for n, p in qmodel.talker.named_parameters() if p.requires_grad and "lora_B" in n] or [trainable_params[-1].detach()]
+                    delta = sum(float((c - p0).norm().item()) for c, p0 in zip(cur_b, first_lora_b))
                     assert delta > 0.0, "Ilk optimizer adimindan sonra LoRA agirliklari degismedi!"
                     print(f"LoRA ilk adim agirlik degisimi dogrulandi: L2_delta={delta:.6f}")
+
+                if step_idx % 50 == 0:
+                    print(f"Epoch {ep} step {step_idx}/{len(train_loader)}: avg_loss={ep_loss_sum / batches_done:.4f} lr={scheduler.get_last_lr()[0]:.2e}", flush=True)
 
                 if step_idx % 200 == 0:
                     _save_state(latest_ckpt, ep - 1, global_step, best_val_loss)
