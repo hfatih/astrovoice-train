@@ -264,3 +264,135 @@ def test_qwen_sft_multi_ref_collate_variable_lengths() -> None:
     assert "text_projection" in src and "isinstance(ref_mels_raw, list)" in src
 
 
+def test_qwen_sft_single_shift_loss_and_cli_flags() -> None:
+    import ast
+    from contextlib import nullcontext
+    from types import SimpleNamespace
+    import numpy as np
+
+    class _FakeTensor:
+        def __init__(self, arr: np.ndarray) -> None:
+            self.arr = np.asarray(arr)
+        @property
+        def shape(self): return self.arr.shape
+        @property
+        def dtype(self): return self.arr.dtype
+        @property
+        def device(self): return "cpu"
+        def to(self, *args, **kwargs): return self
+        def detach(self): return self
+        def float(self): return _FakeTensor(self.arr.astype(np.float32))
+        def unsqueeze(self, dim: int): return _FakeTensor(np.expand_dims(self.arr, axis=dim))
+        def reshape(self, *shape): return _FakeTensor(self.arr.reshape(*shape))
+        def item(self) -> float: return float(self.arr)
+        def __getitem__(self, idx):
+            norm = tuple(i.arr if isinstance(i, _FakeTensor) else i for i in idx) if isinstance(idx, tuple) else (idx.arr if isinstance(idx, _FakeTensor) else idx)
+            return _FakeTensor(self.arr[norm])
+        def __add__(self, other): return _FakeTensor(self.arr + (other.arr if isinstance(other, _FakeTensor) else other))
+        __radd__ = __add__
+        def __mul__(self, other): return _FakeTensor(self.arr * (other.arr if isinstance(other, _FakeTensor) else other))
+        __rmul__ = __mul__
+        def __setitem__(self, idx, val):
+            norm = tuple(i.arr if isinstance(i, _FakeTensor) else i for i in idx) if isinstance(idx, tuple) else idx
+            self.arr[norm] = val.arr if isinstance(val, _FakeTensor) else val
+
+    def _np_ce(logits_t: _FakeTensor, targets_t: _FakeTensor, ignore_index: int = -100) -> _FakeTensor:
+        lg = logits_t.arr.astype(np.float64)
+        tg = targets_t.arr.astype(np.int64)
+        mask = tg != ignore_index
+        lg, tg = lg[mask], tg[mask]
+        lg = lg - np.max(lg, axis=-1, keepdims=True)
+        logsumexp = np.log(np.sum(np.exp(lg), axis=-1))
+        nll = logsumexp - lg[np.arange(len(tg)), tg]
+        return _FakeTensor(np.array(np.mean(nll), dtype=np.float32))
+
+    fake_torch = SimpleNamespace(
+        float32=np.float32,
+        no_grad=nullcontext,
+        cat=lambda seq, dim=0: _FakeTensor(np.concatenate([x.arr for x in seq], axis=dim)),
+    )
+    fake_F = SimpleNamespace(cross_entropy=_np_ce)
+
+    src = (ROOT / "scripts" / "train_qwen_sft.py").read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    fn_node = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "_compute_step_loss")
+    mod = ast.Module(body=[fn_node], type_ignores=[])
+    ns: dict[str, object] = {"Any": object, "torch": fake_torch, "F": fake_F}
+    exec(compile(mod, str(ROOT / "scripts" / "train_qwen_sft.py"), "exec"), ns)
+    compute_loss = ns["_compute_step_loss"]  # type: ignore[assignment]
+
+    B, T, V, H = 1, 12, 8, 4
+    logits_arr = np.full((B, T, V), -10.0, dtype=np.float32)
+    hidden_arr = np.arange(B * T * H, dtype=np.float32).reshape(B, T, H)
+    labels_arr = np.full((B, T), -100, dtype=np.int64)
+    labels_arr[0, 9] = 3
+    labels_arr[0, 10] = 5
+    labels_arr[0, 11] = 2  # EOS target predicted from logits[0, 10]
+    mask_arr = np.zeros((B, T), dtype=bool)
+    mask_arr[0, 9:11] = True
+
+    # Force strong positive logits on exact single-shift targets logits[k] -> labels[k+1]
+    logits_arr[0, 8, 3] = 10.0
+    logits_arr[0, 9, 5] = 10.0
+    logits_arr[0, 10, 2] = 10.0
+
+    codec_arr = np.zeros((B, T, 16), dtype=np.int64)
+    codec_arr[0, 9, 1:] = 1
+    codec_arr[0, 10, 1:] = 4
+
+    seen_calls: dict[str, object] = {}
+
+    class DummyEmb:
+        def __call__(self, x):
+            return _FakeTensor(np.zeros((*x.shape, H), dtype=np.float32))
+
+    class DummyTalker:
+        def __init__(self):
+            self.model = SimpleNamespace(text_embedding=DummyEmb(), codec_embedding=DummyEmb())
+            self.code_predictor = SimpleNamespace(get_input_embeddings=lambda: [DummyEmb() for _ in range(15)])
+            self.text_projection = lambda x: x
+
+        def __call__(self, inputs_embeds=None, attention_mask=None, labels=None, output_hidden_states=False):
+            seen_calls["talker_len"] = inputs_embeds.shape[1]
+            seen_calls["labels_passed"] = labels is not None
+            return SimpleNamespace(logits=_FakeTensor(logits_arr), hidden_states=((_FakeTensor(hidden_arr),), None))
+
+        def forward_sub_talker_finetune(self, cids, h_sel):
+            seen_calls["sub_h"] = h_sel.arr.copy()
+            seen_calls["sub_cids"] = cids.arr.copy()
+            sub_lg = np.full((cids.shape[0], 15, V), -10.0, dtype=np.float32)
+            sub_lg[0, :, 1] = 10.0
+            sub_lg[1, :, 4] = 10.0
+            return _FakeTensor(sub_lg), _FakeTensor(np.array(999.0))
+
+    talker = DummyTalker()
+    qmodel = SimpleNamespace(
+        dtype=np.float32,
+        speaker_encoder=lambda rm: _FakeTensor(np.zeros((1, H), dtype=np.float32)),
+        talker=talker,
+        parameters=lambda: iter([_FakeTensor(np.zeros(1))]),
+    )
+    batch = {
+        "input_ids": _FakeTensor(np.zeros((B, T, 2), dtype=np.int64)),
+        "codec_ids": _FakeTensor(codec_arr),
+        "ref_mels": _FakeTensor(np.zeros((1, 4, 128), dtype=np.float32)),
+        "text_embedding_mask": _FakeTensor(np.ones((B, T, 1), dtype=bool)),
+        "codec_embedding_mask": _FakeTensor(np.ones((B, T, 1), dtype=bool)),
+        "attention_mask": _FakeTensor(np.ones((B, T), dtype=np.int64)),
+        "codec_0_labels": _FakeTensor(labels_arr),
+        "codec_mask": _FakeTensor(mask_arr),
+    }
+    loss = compute_loss(qmodel, talker, batch)
+    assert seen_calls["talker_len"] == T
+    assert seen_calls["labels_passed"] is False
+    # Exact past hidden states k-1 = positions 8 and 9
+    assert np.array_equal(seen_calls["sub_h"], hidden_arr[0, 8:10, :])
+    assert float(loss.item()) < 0.01
+
+    for flag in ("--run-name", "--eval-only", "--lora-dir", "--max-new-tokens", "--icl-mode"):
+        assert flag in src
+    assert "05_egitilmis_qwen3_lora_5k5e" in src
+    assert "merge_and_unload()" in src
+
+
+
